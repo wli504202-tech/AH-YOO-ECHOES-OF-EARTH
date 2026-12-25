@@ -1,0 +1,473 @@
+{
+  "game": "AH YOO~ : ECHOES OF EARTH",
+  "source_repo": "wli504202-tech/gameplay-cloud-Download",
+  "source_folder": "音樂遊戲-音樂",
+  "verified_file_count": 32,
+  "notes": [
+    "E09 file is currently inside folder D, not E (verified 2026-12-25 via GitHub).",
+    "BPM/duration are user-stated values; actual audio must be measured after import before beatmapping.",
+    "Do not regenerate, replace or modify songs."
+  ],
+  "songs": [
+    {
+      "id": "A01",
+      "title": "Signal from Another Star",
+      "group": "system_title",
+      "bpm_stated": 72,
+      "duration_stated_sec": 160,
+      "repo_path": "音樂遊戲-音樂/A/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": []
+    },
+    {
+      "id": "A02",
+      "title": "Meta Muse Lobby",
+      "group": "system_lobby",
+      "bpm_stated": 88,
+      "duration_stated_sec": 140,
+      "repo_path": "音樂遊戲-音樂/A/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": []
+    },
+    {
+      "id": "A03",
+      "title": "Settings / Quiet Space",
+      "group": "system_settings",
+      "bpm_stated": 60,
+      "duration_stated_sec": 110,
+      "repo_path": "音樂遊戲-音樂/A/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": []
+    },
+    {
+      "id": "A04",
+      "title": "Shop of Little Miracles",
+      "group": "system_shop",
+      "bpm_stated": 92,
+      "duration_stated_sec": 130,
+      "repo_path": "音樂遊戲-音樂/A/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": []
+    },
+    {
+      "id": "A05",
+      "title": "Loading Star",
+      "group": "system_loading",
+      "bpm_stated": 70,
+      "duration_stated_sec": 90,
+      "repo_path": "音樂遊戲-音樂/A/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": []
+    },
+    {
+      "id": "B01",
+      "title": "The Girl Who Ate Lunch Alone",
+      "group": "chapter1",
+      "bpm_stated": 68,
+      "duration_stated_sec": 170,
+      "repo_path": "音樂遊戲-音樂/B/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "B02",
+      "title": "Universe in Her Backpack",
+      "group": "chapter1",
+      "bpm_stated": 80,
+      "duration_stated_sec": 180,
+      "repo_path": "音樂遊戲-音樂/B/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "B03",
+      "title": "Dark Room, Door Open",
+      "group": "chapter1",
+      "bpm_stated": 76,
+      "duration_stated_sec": 165,
+      "repo_path": "音樂遊戲-音樂/B/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "B04",
+      "title": "Mirror, Don't Lie",
+      "group": "chapter1",
+      "bpm_stated": 108,
+      "duration_stated_sec": 150,
+      "repo_path": "音樂遊戲-音樂/B/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "B05",
+      "title": "One Small Light",
+      "group": "chapter1",
+      "bpm_stated": 65,
+      "duration_stated_sec": 140,
+      "repo_path": "音樂遊戲-音樂/B/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "B06",
+      "title": "Chapter 1: Bloom",
+      "group": "chapter1",
+      "bpm_stated": 84,
+      "duration_stated_sec": 190,
+      "repo_path": "音樂遊戲-音樂/B/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "C01",
+      "title": "Two Years Without Laughing",
+      "group": "chapter2_locked",
+      "bpm_stated": 78,
+      "duration_stated_sec": 175,
+      "repo_path": "音樂遊戲-音樂/C/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "The One Who Knocked",
+      "group": "chapter2_locked",
+      "bpm_stated": 102,
+      "duration_stated_sec": 170,
+      "repo_path": "音樂遊戲-音樂/C/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "Playtest Your Heart",
+      "group": "chapter2_locked",
+      "bpm_stated": 118,
+      "duration_stated_sec": 185,
+      "repo_path": "音樂遊戲-音樂/C/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "C04",
+      "title": "Noodle Delivery at 3AM",
+      "group": "chapter2_locked",
+      "bpm_stated": 85,
+      "duration_stated_sec": 135,
+      "repo_path": "音樂遊戲-音樂/C/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "C05",
+      "title": "Joy Is a Debug Mode",
+      "group": "chapter2_locked",
+      "bpm_stated": 128,
+      "duration_stated_sec": 155,
+      "repo_path": "音樂遊戲-音樂/C/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "C06",
+      "title": "Chapter 2: Press Start Again",
+      "group": "chapter2_locked",
+      "bpm_stated": 96,
+      "duration_stated_sec": 195,
+      "repo_path": "音樂遊戲-音樂/C/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "D01",
+      "title": "CO2 Lullaby",
+      "group": "chapter3_locked",
+      "bpm_stated": 70,
+      "duration_stated_sec": 180,
+      "repo_path": "音樂遊戲-音樂/D/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "D02",
+      "title": "Ration / Riot",
+      "group": "chapter3_locked",
+      "bpm_stated": 112,
+      "duration_stated_sec": 170,
+      "repo_path": "音樂遊戲-音樂/D/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "D03",
+      "title": "The Girl Who Crossed a Universe",
+      "group": "chapter3_locked",
+      "bpm_stated": 82,
+      "duration_stated_sec": 190,
+      "repo_path": "音樂遊戲-音樂/D/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "D04",
+      "title": "Fix the Broken Parts",
+      "group": "chapter3_locked",
+      "bpm_stated": 120,
+      "duration_stated_sec": 160,
+      "repo_path": "音樂遊戲-音樂/D/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "D05",
+      "title": "Earth, I'm Listening",
+      "group": "chapter3_locked",
+      "bpm_stated": 64,
+      "duration_stated_sec": 150,
+      "repo_path": "音樂遊戲-音樂/D/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "D06",
+      "title": "Chapter 3: Recall the World",
+      "group": "chapter3_locked",
+      "bpm_stated": 88,
+      "duration_stated_sec": 220,
+      "repo_path": "音樂遊戲-音樂/D/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "E01",
+      "title": "Hallway Light",
+      "group": "extra",
+      "bpm_stated": 70,
+      "duration_stated_sec": 120,
+      "repo_path": "音樂遊戲-音樂/E/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "E02",
+      "title": "Bug Report Love Letter",
+      "group": "extra",
+      "bpm_stated": 110,
+      "duration_stated_sec": 130,
+      "repo_path": "音樂遊戲-音樂/E/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "E03",
+      "title": "Barricade",
+      "group": "extra",
+      "bpm_stated": 174,
+      "duration_stated_sec": 120,
+      "repo_path": "音樂遊戲-音樂/E/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "E04",
+      "title": "Muse's Theme",
+      "group": "extra",
+      "bpm_stated": 90,
+      "duration_stated_sec": 150,
+      "repo_path": "音樂遊戲-音樂/E/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "E05",
+      "title": "Dev's Lullaby",
+      "group": "extra",
+      "bpm_stated": 72,
+      "duration_stated_sec": 135,
+      "repo_path": "音樂遊戲-音樂/E/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "E06",
+      "title": "CO2 (Reprise)",
+      "group": "extra",
+      "bpm_stated": 66,
+      "duration_stated_sec": 120,
+      "repo_path": "音樂遊戲-音樂/E/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "E07",
+      "title": "Signal (Acoustic)",
+      "group": "extra",
+      "bpm_stated": 74,
+      "duration_stated_sec": 140,
+      "repo_path": "音樂遊戲-音樂/E/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "E08",
+      "title": "Playtest (Nightcore)",
+      "group": "extra",
+      "bpm_stated": 160,
+      "duration_stated_sec": 120,
+      "repo_path": "音樂遊戲-音樂/E/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    },
+    {
+      "id": "E09",
+      "title": "Recall (Instrumental)",
+      "group": "extra",
+      "bpm_stated": 82,
+      "duration_stated_sec": 180,
+      "repo_path": "音樂遊戲-音樂/D/",
+      "audio_imported": false,
+      "beatmap_status": "not_started",
+      "difficulties": [
+        "EASY",
+        "NORMAL",
+        "HARD"
+      ]
+    }
+  ]
+}

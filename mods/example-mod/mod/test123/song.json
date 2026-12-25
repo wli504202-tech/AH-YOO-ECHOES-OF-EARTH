@@ -1,0 +1,393 @@
+{
+  "name": "測試123",
+  "author": "ah yoo~",
+  "bpm": 120,
+  "difficulty": "困難",
+  "duration": 32,
+  "notes": [
+    {
+      "time": 2.0,
+      "dir": 0,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 2.25,
+      "dir": 1,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 2.75,
+      "dir": 2,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 3.25,
+      "dir": 3,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 3.75,
+      "dir": 4,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 4.0,
+      "dir": 5,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 4.5,
+      "dir": 6,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 5.0,
+      "dir": 7,
+      "type": "FLICK",
+      "duration": 0
+    },
+    {
+      "time": 5.5,
+      "dir": 6,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 5.75,
+      "dir": 5,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 6.25,
+      "dir": 4,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 6.75,
+      "dir": 3,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 7.25,
+      "dir": 2,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 7.5,
+      "dir": 1,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 8.0,
+      "dir": 0,
+      "type": "HOLD",
+      "duration": 0.9
+    },
+    {
+      "time": 8.5,
+      "dir": 1,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 9.0,
+      "dir": 2,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 9.25,
+      "dir": 3,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 9.75,
+      "dir": 4,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 10.25,
+      "dir": 5,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 10.75,
+      "dir": 6,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 11.0,
+      "dir": 7,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 11.5,
+      "dir": 6,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 12.0,
+      "dir": 5,
+      "type": "FLICK",
+      "duration": 0
+    },
+    {
+      "time": 12.5,
+      "dir": 4,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 12.75,
+      "dir": 3,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 13.25,
+      "dir": 2,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 13.75,
+      "dir": 1,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 14.25,
+      "dir": 0,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 14.5,
+      "dir": 1,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 15.0,
+      "dir": 2,
+      "type": "HOLD",
+      "duration": 0.9
+    },
+    {
+      "time": 15.5,
+      "dir": 3,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 16.0,
+      "dir": 4,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 16.25,
+      "dir": 5,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 16.75,
+      "dir": 6,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 17.25,
+      "dir": 7,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 17.75,
+      "dir": 6,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 18.0,
+      "dir": 5,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 18.5,
+      "dir": 4,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 19.0,
+      "dir": 3,
+      "type": "FLICK",
+      "duration": 0
+    },
+    {
+      "time": 19.5,
+      "dir": 2,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 19.75,
+      "dir": 1,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 20.25,
+      "dir": 0,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 20.75,
+      "dir": 1,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 21.25,
+      "dir": 2,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 21.5,
+      "dir": 3,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 22.0,
+      "dir": 4,
+      "type": "HOLD",
+      "duration": 0.9
+    },
+    {
+      "time": 22.5,
+      "dir": 5,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 23.0,
+      "dir": 6,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 23.25,
+      "dir": 7,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 23.75,
+      "dir": 6,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 24.25,
+      "dir": 5,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 24.75,
+      "dir": 4,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 25.0,
+      "dir": 3,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 25.5,
+      "dir": 2,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 26.0,
+      "dir": 1,
+      "type": "FLICK",
+      "duration": 0
+    },
+    {
+      "time": 26.5,
+      "dir": 0,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 26.75,
+      "dir": 1,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 27.25,
+      "dir": 2,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 27.75,
+      "dir": 3,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 28.25,
+      "dir": 4,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 28.5,
+      "dir": 5,
+      "type": "TAP",
+      "duration": 0
+    },
+    {
+      "time": 29.0,
+      "dir": 6,
+      "type": "HOLD",
+      "duration": 0.9
+    },
+    {
+      "time": 29.5,
+      "dir": 7,
+      "type": "TAP",
+      "duration": 0
+    }
+  ]
+}

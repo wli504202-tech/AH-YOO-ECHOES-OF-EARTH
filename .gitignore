@@ -1,0 +1,9 @@
+build/
+dist/
+qa/
+previews/
+third_party/*.tar.gz
+third_party/*.zip
+third_party/raylib-*/
+*.png
+!assets/covers/*.png

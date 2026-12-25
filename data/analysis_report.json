@@ -1,0 +1,133 @@
+{
+  "method": "ffmpeg decode + STFT spectral-flux onset envelope (win2048 hop512 @22050Hz) + adaptive peak picking; tempo by onset-envelope autocorrelation 40-200 BPM",
+  "songs": {
+    "A01": {
+      "status": "audio_not_imported",
+      "title": "Signal from Another Star"
+    },
+    "A02": {
+      "status": "audio_not_imported",
+      "title": "Meta Muse Lobby"
+    },
+    "A03": {
+      "status": "audio_not_imported",
+      "title": "Settings / Quiet Space"
+    },
+    "A04": {
+      "status": "audio_not_imported",
+      "title": "Shop of Little Miracles"
+    },
+    "A05": {
+      "status": "audio_not_imported",
+      "title": "Loading Star"
+    },
+    "B01": {
+      "status": "audio_not_imported",
+      "title": "The Girl Who Ate Lunch Alone"
+    },
+    "B02": {
+      "status": "audio_not_imported",
+      "title": "Universe in Her Backpack"
+    },
+    "B03": {
+      "status": "audio_not_imported",
+      "title": "Dark Room, Door Open"
+    },
+    "B04": {
+      "status": "audio_not_imported",
+      "title": "Mirror, Don't Lie"
+    },
+    "B05": {
+      "status": "audio_not_imported",
+      "title": "One Small Light"
+    },
+    "B06": {
+      "status": "audio_not_imported",
+      "title": "Chapter 1: Bloom"
+    },
+    "C01": {
+      "status": "audio_not_imported",
+      "title": "Two Years Without Laughing"
+    },
+    "C02": {
+      "status": "audio_not_imported",
+      "title": "The One Who Knocked"
+    },
+    "C03": {
+      "status": "audio_not_imported",
+      "title": "Playtest Your Heart"
+    },
+    "C04": {
+      "status": "audio_not_imported",
+      "title": "Noodle Delivery at 3AM"
+    },
+    "C05": {
+      "status": "audio_not_imported",
+      "title": "Joy Is a Debug Mode"
+    },
+    "C06": {
+      "status": "audio_not_imported",
+      "title": "Chapter 2: Press Start Again"
+    },
+    "D01": {
+      "status": "audio_not_imported",
+      "title": "CO2 Lullaby"
+    },
+    "D02": {
+      "status": "audio_not_imported",
+      "title": "Ration / Riot"
+    },
+    "D03": {
+      "status": "audio_not_imported",
+      "title": "The Girl Who Crossed a Universe"
+    },
+    "D04": {
+      "status": "audio_not_imported",
+      "title": "Fix the Broken Parts"
+    },
+    "D05": {
+      "status": "audio_not_imported",
+      "title": "Earth, I'm Listening"
+    },
+    "D06": {
+      "status": "audio_not_imported",
+      "title": "Chapter 3: Recall the World"
+    },
+    "E01": {
+      "status": "audio_not_imported",
+      "title": "Hallway Light"
+    },
+    "E02": {
+      "status": "audio_not_imported",
+      "title": "Bug Report Love Letter"
+    },
+    "E03": {
+      "status": "audio_not_imported",
+      "title": "Barricade"
+    },
+    "E04": {
+      "status": "audio_not_imported",
+      "title": "Muse's Theme"
+    },
+    "E05": {
+      "status": "audio_not_imported",
+      "title": "Dev's Lullaby"
+    },
+    "E06": {
+      "status": "audio_not_imported",
+      "title": "CO2 (Reprise)"
+    },
+    "E07": {
+      "status": "audio_not_imported",
+      "title": "Signal (Acoustic)"
+    },
+    "E08": {
+      "status": "audio_not_imported",
+      "title": "Playtest (Nightcore)"
+    },
+    "E09": {
+      "status": "audio_not_imported",
+      "title": "Recall (Instrumental)"
+    }
+  }
+}
