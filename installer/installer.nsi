@@ -9,7 +9,7 @@ ${StrStr}
 
 !define APPNAME "AH YOO~ : ECHOES OF EARTH"
 !define FOLDERNAME "AH YOO~ - ECHOES OF EARTH"
-!define VERSION "0.3.0"
+!define VERSION "0.3.1"
 !define PUBLISHER "阿柚 AHYOO GAMER"
 !define STAGE "..\dist\stage"
 

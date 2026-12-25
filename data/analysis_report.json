@@ -2,132 +2,785 @@
   "method": "ffmpeg decode + STFT spectral-flux onset envelope (win2048 hop512 @22050Hz) + adaptive peak picking; tempo by onset-envelope autocorrelation 40-200 BPM",
   "songs": {
     "A01": {
-      "status": "audio_not_imported",
-      "title": "Signal from Another Star"
+      "status": "analyzed",
+      "title": "Signal from Another Star",
+      "duration_measured_sec": 159.89,
+      "duration_stated_sec": 160,
+      "bpm_measured": 71.7,
+      "bpm_stated": 72,
+      "bpm_confidence": 1.831,
+      "onset_count": 462,
+      "charts": {},
+      "original": {
+        "file": "A01 · 《Signal from Another Star》.mp3",
+        "folder": "A",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 159.89,
+        "bitrate_kbps": 145
+      }
     },
     "A02": {
-      "status": "audio_not_imported",
-      "title": "Meta Muse Lobby"
+      "status": "analyzed",
+      "title": "Meta Muse Lobby",
+      "duration_measured_sec": 139.97,
+      "duration_stated_sec": 140,
+      "bpm_measured": 89.1,
+      "bpm_stated": 88,
+      "bpm_confidence": 2.327,
+      "onset_count": 634,
+      "charts": {},
+      "original": {
+        "file": "A02 · 《Meta Muse Lobby》.mp3",
+        "folder": "A",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 139.97,
+        "bitrate_kbps": 152
+      }
     },
     "A03": {
-      "status": "audio_not_imported",
-      "title": "Settings / Quiet Space"
+      "status": "analyzed",
+      "title": "Settings / Quiet Space",
+      "duration_measured_sec": 109.97,
+      "duration_stated_sec": 110,
+      "bpm_measured": 60.0,
+      "bpm_stated": 60,
+      "bpm_confidence": 1.769,
+      "onset_count": 172,
+      "charts": {},
+      "original": {
+        "file": "A03 · 《Settings  Quiet Space》.mp3",
+        "folder": "A",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 109.97,
+        "bitrate_kbps": 142
+      }
     },
     "A04": {
-      "status": "audio_not_imported",
-      "title": "Shop of Little Miracles"
+      "status": "analyzed",
+      "title": "Shop of Little Miracles",
+      "duration_measured_sec": 129.97,
+      "duration_stated_sec": 130,
+      "bpm_measured": 92.3,
+      "bpm_stated": 92,
+      "bpm_confidence": 1.827,
+      "onset_count": 341,
+      "charts": {},
+      "original": {
+        "file": "A04 · 《Shop of Little Miracles》.mp3",
+        "folder": "A",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 129.97,
+        "bitrate_kbps": 148
+      }
     },
     "A05": {
-      "status": "audio_not_imported",
-      "title": "Loading Star"
+      "status": "analyzed",
+      "title": "Loading Star",
+      "duration_measured_sec": 89.97,
+      "duration_stated_sec": 90,
+      "bpm_measured": 69.8,
+      "bpm_stated": 70,
+      "bpm_confidence": 2.029,
+      "onset_count": 224,
+      "charts": {},
+      "original": {
+        "file": "A05 · 《Loading Star》.mp3",
+        "folder": "A",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 89.97,
+        "bitrate_kbps": 146
+      }
     },
     "B01": {
-      "status": "audio_not_imported",
-      "title": "The Girl Who Ate Lunch Alone"
+      "status": "analyzed",
+      "title": "The Girl Who Ate Lunch Alone",
+      "duration_measured_sec": 169.97,
+      "duration_stated_sec": 170,
+      "bpm_measured": 66.2,
+      "bpm_stated": 68,
+      "bpm_confidence": 1.011,
+      "onset_count": 192,
+      "charts": {
+        "easy": 101,
+        "normal": 163,
+        "hard": 176
+      },
+      "original": {
+        "file": "B01 · 《The Girl Who Ate Lunch Alone》.mp3",
+        "folder": "B",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 169.97,
+        "bitrate_kbps": 141
+      }
     },
     "B02": {
-      "status": "audio_not_imported",
-      "title": "Universe in Her Backpack"
+      "status": "analyzed",
+      "title": "Universe in Her Backpack",
+      "duration_measured_sec": 179.69,
+      "duration_stated_sec": 180,
+      "bpm_measured": 112.3,
+      "bpm_stated": 80,
+      "bpm_confidence": 1.289,
+      "onset_count": 488,
+      "charts": {
+        "easy": 107,
+        "normal": 185,
+        "hard": 293
+      },
+      "original": {
+        "file": "B02 · 《Universe in Her Backpack》.mp3",
+        "folder": "B",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 179.69,
+        "bitrate_kbps": 135
+      }
     },
     "B03": {
-      "status": "audio_not_imported",
-      "title": "Dark Room, Door Open"
+      "status": "analyzed",
+      "title": "Dark Room, Door Open",
+      "duration_measured_sec": 164.77,
+      "duration_stated_sec": 165,
+      "bpm_measured": 75.9,
+      "bpm_stated": 76,
+      "bpm_confidence": 1.554,
+      "onset_count": 450,
+      "charts": {
+        "easy": 98,
+        "normal": 170,
+        "hard": 269
+      },
+      "original": {
+        "file": "B03 · 《Dark Room, Door Open》.mp3",
+        "folder": "B",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 164.77,
+        "bitrate_kbps": 133
+      }
     },
     "B04": {
-      "status": "audio_not_imported",
-      "title": "Mirror, Don't Lie"
+      "status": "analyzed",
+      "title": "Mirror, Don't Lie",
+      "duration_measured_sec": 75.93,
+      "duration_stated_sec": 150,
+      "bpm_measured": 107.6,
+      "bpm_stated": 108,
+      "bpm_confidence": 1.582,
+      "onset_count": 202,
+      "charts": {
+        "easy": 45,
+        "normal": 78,
+        "hard": 124
+      },
+      "original": {
+        "file": "B04 · 《Mirror, Don't Lie》.mp3",
+        "folder": "B",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 75.93,
+        "bitrate_kbps": 138
+      }
     },
     "B05": {
-      "status": "audio_not_imported",
-      "title": "One Small Light"
+      "status": "analyzed",
+      "title": "One Small Light",
+      "duration_measured_sec": 139.97,
+      "duration_stated_sec": 140,
+      "bpm_measured": 63.8,
+      "bpm_stated": 65,
+      "bpm_confidence": 1.159,
+      "onset_count": 187,
+      "charts": {
+        "easy": 83,
+        "normal": 144,
+        "hard": 174
+      },
+      "original": {
+        "file": "B05 · 《One Small Light》.mp3",
+        "folder": "B",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 139.97,
+        "bitrate_kbps": 144
+      }
     },
     "B06": {
-      "status": "audio_not_imported",
-      "title": "Chapter 1: Bloom"
+      "status": "analyzed",
+      "title": "Chapter 1: Bloom",
+      "duration_measured_sec": 189.61,
+      "duration_stated_sec": 190,
+      "bpm_measured": 83.3,
+      "bpm_stated": 84,
+      "bpm_confidence": 2.074,
+      "onset_count": 704,
+      "charts": {
+        "easy": 113,
+        "normal": 195,
+        "hard": 309
+      },
+      "original": {
+        "file": "B06 · 《Chapter 1 Bloom》.mp3",
+        "folder": "B",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 189.61,
+        "bitrate_kbps": 145
+      }
     },
     "C01": {
-      "status": "audio_not_imported",
-      "title": "Two Years Without Laughing"
+      "status": "analyzed",
+      "title": "Two Years Without Laughing",
+      "duration_measured_sec": 174.92,
+      "duration_stated_sec": 175,
+      "bpm_measured": 80.1,
+      "bpm_stated": 78,
+      "bpm_confidence": 1.157,
+      "onset_count": 407,
+      "charts": {
+        "easy": 104,
+        "normal": 180,
+        "hard": 285
+      },
+      "original": {
+        "file": "C01 · 《Two Years Without Laughing》.mp3",
+        "folder": "C",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 174.93,
+        "bitrate_kbps": 209
+      }
     },
     "C02": {
-      "status": "audio_not_imported",
-      "title": "The One Who Knocked"
+      "status": "analyzed",
+      "title": "The One Who Knocked",
+      "duration_measured_sec": 169.57,
+      "duration_stated_sec": 170,
+      "bpm_measured": 101.3,
+      "bpm_stated": 102,
+      "bpm_confidence": 1.346,
+      "onset_count": 526,
+      "charts": {
+        "easy": 101,
+        "normal": 175,
+        "hard": 276
+      },
+      "original": {
+        "file": "C02 · 《The One Who Knocked》.mp3",
+        "folder": "C",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 169.57,
+        "bitrate_kbps": 146
+      }
     },
     "C03": {
-      "status": "audio_not_imported",
-      "title": "Playtest Your Heart"
+      "status": "analyzed",
+      "title": "Playtest Your Heart",
+      "duration_measured_sec": 184.65,
+      "duration_stated_sec": 185,
+      "bpm_measured": 118.9,
+      "bpm_stated": 118,
+      "bpm_confidence": 1.929,
+      "onset_count": 700,
+      "charts": {
+        "easy": 110,
+        "normal": 190,
+        "hard": 301
+      },
+      "original": {
+        "file": "C03 · 《Playtest Your Heart》.mp3",
+        "folder": "C",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 184.65,
+        "bitrate_kbps": 148
+      }
     },
     "C04": {
-      "status": "audio_not_imported",
-      "title": "Noodle Delivery at 3AM"
+      "status": "analyzed",
+      "title": "Noodle Delivery at 3AM",
+      "duration_measured_sec": 135.01,
+      "duration_stated_sec": 135,
+      "bpm_measured": 84.7,
+      "bpm_stated": 85,
+      "bpm_confidence": 1.967,
+      "onset_count": 346,
+      "charts": {
+        "easy": 81,
+        "normal": 139,
+        "hard": 220
+      },
+      "original": {
+        "file": "C04 · 《Noodle Delivery at 3AM》.mp3",
+        "folder": "C",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 135.01,
+        "bitrate_kbps": 147
+      }
     },
     "C05": {
-      "status": "audio_not_imported",
-      "title": "Joy Is a Debug Mode"
+      "status": "analyzed",
+      "title": "Joy Is a Debug Mode",
+      "duration_measured_sec": 154.81,
+      "duration_stated_sec": 155,
+      "bpm_measured": 129.1,
+      "bpm_stated": 128,
+      "bpm_confidence": 1.791,
+      "onset_count": 557,
+      "charts": {
+        "easy": 92,
+        "normal": 159,
+        "hard": 252
+      },
+      "original": {
+        "file": "C05 · 《Joy Is a Debug Mode》.mp3",
+        "folder": "C",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 154.81,
+        "bitrate_kbps": 143
+      }
     },
     "C06": {
-      "status": "audio_not_imported",
-      "title": "Chapter 2: Press Start Again"
+      "status": "analyzed",
+      "title": "Chapter 2: Press Start Again",
+      "duration_measured_sec": 194.41,
+      "duration_stated_sec": 195,
+      "bpm_measured": 95.8,
+      "bpm_stated": 96,
+      "bpm_confidence": 1.965,
+      "onset_count": 644,
+      "charts": {
+        "easy": 116,
+        "normal": 200,
+        "hard": 317
+      },
+      "original": {
+        "file": "C06 · 《Chapter 2 Press Start Again》.mp3",
+        "folder": "C",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 194.41,
+        "bitrate_kbps": 139
+      }
     },
     "D01": {
-      "status": "audio_not_imported",
-      "title": "CO2 Lullaby"
+      "status": "analyzed",
+      "title": "CO2 Lullaby",
+      "duration_measured_sec": 179.57,
+      "duration_stated_sec": 180,
+      "bpm_measured": 69.8,
+      "bpm_stated": 70,
+      "bpm_confidence": 1.695,
+      "onset_count": 243,
+      "charts": {
+        "easy": 107,
+        "normal": 185,
+        "hard": 221
+      },
+      "original": {
+        "file": "D01 · 《CO2 Lullaby》.mp3",
+        "folder": "D",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 179.57,
+        "bitrate_kbps": 132
+      }
     },
     "D02": {
-      "status": "audio_not_imported",
-      "title": "Ration / Riot"
+      "status": "analyzed",
+      "title": "Ration / Riot",
+      "duration_measured_sec": 169.93,
+      "duration_stated_sec": 170,
+      "bpm_measured": 111.1,
+      "bpm_stated": 112,
+      "bpm_confidence": 1.727,
+      "onset_count": 447,
+      "charts": {
+        "easy": 101,
+        "normal": 175,
+        "hard": 277
+      },
+      "original": {
+        "file": "D02 · 《Ration  Riot》.mp3",
+        "folder": "D",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 169.93,
+        "bitrate_kbps": 132
+      }
     },
     "D03": {
-      "status": "audio_not_imported",
-      "title": "The Girl Who Crossed a Universe"
+      "status": "analyzed",
+      "title": "The Girl Who Crossed a Universe",
+      "duration_measured_sec": 189.61,
+      "duration_stated_sec": 190,
+      "bpm_measured": 85.2,
+      "bpm_stated": 82,
+      "bpm_confidence": 1.771,
+      "onset_count": 793,
+      "charts": {
+        "easy": 113,
+        "normal": 195,
+        "hard": 309
+      },
+      "original": {
+        "file": "D03 · 《The Girl Who Crossed a Universe》.mp3",
+        "folder": "D",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 189.61,
+        "bitrate_kbps": 139
+      }
     },
     "D04": {
-      "status": "audio_not_imported",
-      "title": "Fix the Broken Parts"
+      "status": "analyzed",
+      "title": "Fix the Broken Parts",
+      "duration_measured_sec": 159.57,
+      "duration_stated_sec": 160,
+      "bpm_measured": 118.9,
+      "bpm_stated": 120,
+      "bpm_confidence": 1.795,
+      "onset_count": 486,
+      "charts": {
+        "easy": 95,
+        "normal": 164,
+        "hard": 260
+      },
+      "original": {
+        "file": "D04 · 《Fix the Broken Parts》.mp3",
+        "folder": "D",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 159.57,
+        "bitrate_kbps": 144
+      }
     },
     "D05": {
-      "status": "audio_not_imported",
-      "title": "Earth, I'm Listening"
+      "status": "analyzed",
+      "title": "Earth, I'm Listening",
+      "duration_measured_sec": 149.97,
+      "duration_stated_sec": 150,
+      "bpm_measured": 63.0,
+      "bpm_stated": 64,
+      "bpm_confidence": 1.162,
+      "onset_count": 229,
+      "charts": {
+        "easy": 89,
+        "normal": 154,
+        "hard": 179
+      },
+      "original": {
+        "file": "D05 · 《Earth, I'm Listening》.mp3",
+        "folder": "D",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 149.97,
+        "bitrate_kbps": 148
+      }
     },
     "D06": {
-      "status": "audio_not_imported",
-      "title": "Chapter 3: Recall the World"
+      "status": "analyzed",
+      "title": "Chapter 3: Recall the World",
+      "duration_measured_sec": 219.57,
+      "duration_stated_sec": 220,
+      "bpm_measured": 86.1,
+      "bpm_stated": 88,
+      "bpm_confidence": 1.795,
+      "onset_count": 667,
+      "charts": {
+        "easy": 131,
+        "normal": 226,
+        "hard": 358
+      },
+      "original": {
+        "file": "D06 · 《Chapter 3 Recall the World》.mp3",
+        "folder": "D",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 219.57,
+        "bitrate_kbps": 137
+      }
     },
     "E01": {
-      "status": "audio_not_imported",
-      "title": "Hallway Light"
+      "status": "analyzed",
+      "title": "Hallway Light",
+      "duration_measured_sec": 119.97,
+      "duration_stated_sec": 120,
+      "bpm_measured": 69.8,
+      "bpm_stated": 70,
+      "bpm_confidence": 1.16,
+      "onset_count": 230,
+      "charts": {
+        "easy": 71,
+        "normal": 123,
+        "hard": 195
+      },
+      "original": {
+        "file": "E01 · 《Hallway Light》.mp3",
+        "folder": "E",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 119.97,
+        "bitrate_kbps": 149
+      }
     },
     "E02": {
-      "status": "audio_not_imported",
-      "title": "Bug Report Love Letter"
+      "status": "analyzed",
+      "title": "Bug Report Love Letter",
+      "duration_measured_sec": 129.45,
+      "duration_stated_sec": 130,
+      "bpm_measured": 107.7,
+      "bpm_stated": 110,
+      "bpm_confidence": 1.513,
+      "onset_count": 430,
+      "charts": {
+        "easy": 77,
+        "normal": 133,
+        "hard": 211
+      },
+      "original": {
+        "file": "E02 · 《Bug Report Love Letter》.mp3",
+        "folder": "E",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 129.45,
+        "bitrate_kbps": 142
+      }
     },
     "E03": {
-      "status": "audio_not_imported",
-      "title": "Barricade"
+      "status": "analyzed",
+      "title": "Barricade",
+      "duration_measured_sec": 120.01,
+      "duration_stated_sec": 120,
+      "bpm_measured": 175.2,
+      "bpm_stated": 174,
+      "bpm_confidence": 1.649,
+      "onset_count": 559,
+      "charts": {
+        "easy": 72,
+        "normal": 124,
+        "hard": 196
+      },
+      "original": {
+        "file": "E03 · 《Barricade》.mp3",
+        "folder": "E",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 120.01,
+        "bitrate_kbps": 136
+      }
     },
     "E04": {
-      "status": "audio_not_imported",
-      "title": "Muse's Theme"
+      "status": "analyzed",
+      "title": "Muse's Theme",
+      "duration_measured_sec": 149.97,
+      "duration_stated_sec": 150,
+      "bpm_measured": 95.7,
+      "bpm_stated": 90,
+      "bpm_confidence": 1.59,
+      "onset_count": 569,
+      "charts": {
+        "easy": 89,
+        "normal": 154,
+        "hard": 244
+      },
+      "original": {
+        "file": "E04 · 《Muse's Theme》.mp3",
+        "folder": "E",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 149.97,
+        "bitrate_kbps": 147
+      }
     },
     "E05": {
-      "status": "audio_not_imported",
-      "title": "Dev's Lullaby"
+      "status": "analyzed",
+      "title": "Dev's Lullaby",
+      "duration_measured_sec": 134.77,
+      "duration_stated_sec": 135,
+      "bpm_measured": 69.8,
+      "bpm_stated": 72,
+      "bpm_confidence": 1.396,
+      "onset_count": 357,
+      "charts": {
+        "easy": 80,
+        "normal": 139,
+        "hard": 194
+      },
+      "original": {
+        "file": "E05 · 《Dev's Lullaby》.mp3",
+        "folder": "E",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 134.77,
+        "bitrate_kbps": 147
+      }
     },
     "E06": {
-      "status": "audio_not_imported",
-      "title": "CO2 (Reprise)"
+      "status": "analyzed",
+      "title": "CO2 (Reprise)",
+      "duration_measured_sec": 119.97,
+      "duration_stated_sec": 120,
+      "bpm_measured": 135.9,
+      "bpm_stated": 66,
+      "bpm_confidence": 0.827,
+      "onset_count": 111,
+      "charts": {
+        "easy": 70,
+        "normal": 92,
+        "hard": 97
+      },
+      "original": {
+        "file": "E06 · 《CO2 (Reprise)》.mp3",
+        "folder": "E",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 119.97,
+        "bitrate_kbps": 145
+      }
     },
     "E07": {
-      "status": "audio_not_imported",
-      "title": "Signal (Acoustic)"
+      "status": "analyzed",
+      "title": "Signal (Acoustic)",
+      "duration_measured_sec": 140.01,
+      "duration_stated_sec": 140,
+      "bpm_measured": 71.1,
+      "bpm_stated": 74,
+      "bpm_confidence": 0.85,
+      "onset_count": 404,
+      "charts": {
+        "easy": 84,
+        "normal": 144,
+        "hard": 228
+      },
+      "original": {
+        "file": "E07 · 《Signal (Acoustic)》.mp3",
+        "folder": "E",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 140.01,
+        "bitrate_kbps": 157
+      }
     },
     "E08": {
-      "status": "audio_not_imported",
-      "title": "Playtest (Nightcore)"
+      "status": "analyzed",
+      "title": "Playtest (Nightcore)",
+      "duration_measured_sec": 119.57,
+      "duration_stated_sec": 120,
+      "bpm_measured": 198.7,
+      "bpm_stated": 160,
+      "bpm_confidence": 1.59,
+      "onset_count": 415,
+      "charts": {
+        "easy": 71,
+        "normal": 123,
+        "hard": 195
+      },
+      "original": {
+        "file": "E08 · 《Playtest (Nightcore)》.mp3",
+        "folder": "E",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 119.57,
+        "bitrate_kbps": 142
+      }
     },
     "E09": {
-      "status": "audio_not_imported",
-      "title": "Recall (Instrumental)"
+      "status": "analyzed",
+      "title": "Recall (Instrumental)",
+      "duration_measured_sec": 179.69,
+      "duration_stated_sec": 180,
+      "bpm_measured": 135.9,
+      "bpm_stated": 82,
+      "bpm_confidence": 1.457,
+      "onset_count": 321,
+      "charts": {
+        "easy": 107,
+        "normal": 185,
+        "hard": 286
+      },
+      "original": {
+        "file": "E09 · 《Recall (Instrumental)》.mp3",
+        "folder": "D",
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "opus",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_container_sec": 179.69,
+        "bitrate_kbps": 140
+      }
     }
-  }
+  },
+  "source_format": "All 32 files: MP4 container (mov,mp4,m4a) + Opus codec, 48000Hz stereo, despite .mp3 extension. Transcoded with ffmpeg to OGG Vorbis q6 in assets/music/<ID>.ogg (raylib/miniaudio cannot play Opus); originals kept in assets/music_original/ (not in installer). C01 original has an appended packet segment (pts jumps 174.91 -> 67.99, extra ~86s); trimmed to container duration 174.93s during transcode."
 }

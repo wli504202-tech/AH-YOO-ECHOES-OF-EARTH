@@ -7,3 +7,6 @@ third_party/*.zip
 third_party/raylib-*/
 *.png
 !assets/covers/*.png
+assets/music/
+assets/music_original/
+assets/images/avatar_original.png

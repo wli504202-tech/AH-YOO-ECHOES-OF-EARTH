@@ -11,7 +11,7 @@ for s in data["songs"]:
     bpm = s.get("bpm_measured") or s["bpm_stated"]
     dur = s.get("duration_measured_sec") or s["duration_stated_sec"]
     title = s["title"].replace('"', '\\"')
-    lines.append(f'    {{"{s["id"]}", "{title}", "{s["group"]}", {bpm}, {dur}, "music/{s["id"]}.mp3"}},')
+    lines.append(f'    {{"{s["id"]}", "{title}", "{s["group"]}", {bpm}, {dur}, "music/{s["id"]}.ogg"}},')
 lines += ["};", f"static const int kSongCount = {len(data['songs'])};"]
 (root / "src/songs_data.h").write_text("\n".join(lines) + "\n", encoding="utf-8")
 print("wrote", len(data["songs"]), "songs")

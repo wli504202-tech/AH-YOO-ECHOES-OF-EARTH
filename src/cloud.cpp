@@ -127,7 +127,7 @@ HttpResult HttpRequest(const std::string& method, const std::string& url,
     auto widen = [](const std::string& s) {
         return std::wstring(s.begin(), s.end());
     };
-    HINTERNET ses = WinHttpOpen(L"EchoesOfEarth/0.3.0", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
+    HINTERNET ses = WinHttpOpen(L"EchoesOfEarth/0.3.1", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
                                 WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
     if (!ses) { r.error = "WinHTTP 初始化失敗"; return r; }
     WinHttpSetTimeouts(ses, 8000, 8000, 10000, 15000);

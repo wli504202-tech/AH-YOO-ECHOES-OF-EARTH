@@ -7,7 +7,7 @@
 
 static const float VW = 1920, VH = 1080;
 static const char* kDiffName[3] = {"EASY", "NORMAL", "HARD"};
-static const float CX = 960, CY = 540, RING_R = 300;
+static const float CX = 960, CY = 500, RING_R = 322;
 static Vector2 DirVec(int dir) {
     float a = -1.5708f + dir * 0.785398f;
     return {cosf(a), sinf(a)};
@@ -83,7 +83,7 @@ void Game::ScrPlay(float dt) {
         rlTranslatef(-VW/2, -VH/2, 0);
     }
     auto popView = [&]() { if (luaView) rlPopMatrix(); };
-    DrawBg(bgPlay, texOk[4], 0.38f);
+    DrawBg4(9, bgPlay, texOk[4], 0.1f);
     if (!curSong && !playIsMod) { popView(); Go(Screen::SongSelect); return; }
 
     if (!paused && !finished) {
@@ -172,21 +172,29 @@ void Game::ScrPlay(float dt) {
 
     // ---- star ring ----
     float pulse = 1.0f + 0.012f * sinf((float)time * 4.2f);
-    DrawThinRing(CX, CY, RING_R * pulse, FadeC(COL_GOLD, 0.9f), 3.0f);
-    DrawThinRing(CX, CY, RING_R - 26, FadeC(COL_VIOLET, 0.55f), 1.6f);
-    DrawThinRing(CX, CY, RING_R + 26, FadeC(COL_CYAN, 0.35f), 1.4f);
-    DrawIcon(Icon::Star, CX, CY, 30, FadeC(COL_GOLD, 0.9f));
+    for (int i = 0; i < 8; i++) {
+        float a1 = -1.5708f + i * 0.785398f, a2 = -1.5708f + (i + 1) * 0.785398f;
+        DrawLineEx({CX + cosf(a1) * RING_R * pulse, CY + sinf(a1) * RING_R * pulse},
+                   {CX + cosf(a2) * RING_R * pulse, CY + sinf(a2) * RING_R * pulse},
+                   2.0f, FadeC(COL_GOLD, 0.55f));
+    }
+    DrawThinRing(CX, CY, RING_R * pulse, FadeC(COL_GOLD, 0.92f), 3.2f);
+    DrawThinRing(CX, CY, RING_R - 38, FadeC(COL_VIOLET, 0.5f), 1.6f);
+    DrawThinRing(CX, CY, RING_R + 38, FadeC(COL_CYAN, 0.32f), 1.4f);
+    DrawThinRing(CX, CY, 118, FadeC(COL_GOLD, 0.45f), 1.5f);
+    DrawThinRing(CX, CY, 72, FadeC(COL_CYAN, 0.35f), 1.2f);
+    DrawIcon(Icon::Star, CX, CY, 42, FadeC(COL_GOLD, 0.95f));
     for (int i = 0; i < 8; i++) {
         Vector2 d = DirVec(i);
         Vector2 gate{CX + d.x * RING_R, CY + d.y * RING_R};
         DrawLineEx({CX + d.x * 90, CY + d.y * 90}, {CX + d.x * (RING_R + 210), CY + d.y * (RING_R + 210)},
                    1.2f, FadeC(WHITE, 0.16f));
-        DrawCircleV(gate, 44, FadeC(COL_INK, dirHeld[i] ? 0.9f : 0.66f));
-        DrawThinRing(gate.x, gate.y, 44, FadeC(dirHeld[i] ? COL_CYAN : COL_GOLD, 0.95f),
-                     dirHeld[i] ? 3.6f : 2.2f);
+        DrawCircleV(gate, 40, FadeC(COL_INK, dirHeld[i] ? 0.9f : 0.6f));
+        DrawThinRing(gate.x, gate.y, 40, FadeC(dirHeld[i] ? COL_CYAN : COL_GOLD, 0.95f),
+                     dirHeld[i] ? 3.8f : 2.2f);
         Icon sym = save.equippedSymbol == "symbol_moon" ? Icon::Heart
                  : save.equippedSymbol == "symbol_heart" ? Icon::Heart : Icon::Star;
-        DrawIcon(sym, gate.x, gate.y, 17, FadeC(COL_PALE, 0.9f));
+        DrawIcon(sym, gate.x, gate.y, 21, FadeC(COL_PALE, 0.95f));
     }
     // ---- notes: approach time from speed setting ----
     double approach = 4.6 - save.noteSpeed * 0.38;   // ~2.1s at 6.5
@@ -231,11 +239,18 @@ void Game::ScrPlay(float dt) {
                 DrawLineEx({p.x + 20, p.y - 20}, {p.x - 20, p.y + 20}, 4.4f, col);
                 DrawThinRing(p.x, p.y, 30, FadeC(col, 0.8f), 2.2f);
             } else {
-                // diamond
-                Vector2 pts[4] = {{p.x, p.y - 27}, {p.x + 19, p.y}, {p.x, p.y + 27}, {p.x - 19, p.y}};
-                DrawTriangle(pts[0], pts[3], pts[1], FadeC(col, 0.92f));
-                DrawTriangle(pts[1], pts[3], pts[2], FadeC(col, 0.75f));
-                DrawThinRing(p.x, p.y, 31, FadeC(WHITE, 0.55f), 1.6f);
+                // crystal shard (preview 10): elongated diamond + facet + trail
+                Vector2 tip{p.x + d.x * 46, p.y + d.y * 46};
+                Vector2 tail{p.x - d.x * 52, p.y - d.y * 52};
+                Vector2 side{-d.y, d.x};
+                Vector2 l{p.x + side.x * 21, p.y + side.y * 21};
+                Vector2 r{p.x - side.x * 21, p.y - side.y * 21};
+                DrawLineEx(tail, p, 7, FadeC(col, 0.35f));
+                DrawTriangle(tip, l, p, FadeC(col, 0.95f));
+                DrawTriangle(tip, p, r, FadeC(WHITE, 0.75f));
+                DrawTriangle(tail, p, l, FadeC(col, 0.7f));
+                DrawTriangle(tail, r, p, FadeC(col, 0.55f));
+                DrawThinRing(p.x, p.y, 34, FadeC(WHITE, 0.5f), 1.6f);
                 if (n.type == NoteType::Burst) {
                     char buf[16]; snprintf(buf, sizeof buf, "%d", n.burstCount - n.burstHit);
                     DrawTextC(buf, p.x, p.y - 14, 28, COL_INK);
@@ -243,29 +258,44 @@ void Game::ScrPlay(float dt) {
             }
         }
     }
-    // ---- HUD ----
-    DrawTextL(playTitle.c_str(), 52, 40, 36, COL_PALE, true);
-    DrawTextL(playIsMod ? "MOD" : kDiffName[difficulty], 52, 88, 26, COL_CYAN);
+    // ---- HUD (preview 10): song top-left, score top-right,
+    // judge + combo bottom-center ----
+    DrawIcon(Icon::Note, 76, 62, 23, COL_GOLD);
+    DrawTextL(playTitle.c_str(), 118, 30, 42, COL_PALE, true);
+    char buf[160];
+    DrawTextL(playIsMod ? "MOD" : kDiffName[difficulty], 118, 84, 27,
+              FadeC(COL_CYAN, 0.95f));
     double len = audio.songOn ? audio.SongLength() : playDuration;
     float prog = len > 0 ? fmaxf(0, fminf(1, (float)(playClock / len))) : 0;
-    DrawLineEx({52, 140}, {520, 140}, 3, FadeC(WHITE, 0.3f));
-    DrawLineEx({52, 140}, {52 + 468 * prog, 140}, 3, COL_GOLD);
-    char buf[128];
-    snprintf(buf, sizeof buf, "%07ld", score.score);
-    DrawTextL(buf, VW - 52 - TextW(buf, 54, true), 34, 54, COL_PALE, true);
-    snprintf(buf, sizeof buf, "COMBO %d", score.combo);
-    DrawTextL(buf, VW - 52 - TextW(buf, 36), 100, 36, COL_GOLD);
+    DrawLineEx({52, 138}, {520, 138}, 4, FadeC(WHITE, 0.3f));
+    DrawLineEx({52, 138}, {52 + 468 * prog, 138}, 4, COL_GOLD);
+    snprintf(buf, sizeof buf, "%02d:%02d / %02d:%02d",
+             (int)fmax(0, playClock) / 60, (int)fmax(0, playClock) % 60,
+             (int)len / 60, (int)len % 60);
+    DrawTextL(buf, 52, 152, 25, FadeC(WHITE, 0.85f));
+    snprintf(buf, sizeof buf, "%.0f%%", prog * 100);
+    DrawTextL(buf, 520 - TextW(buf, 25), 152, 25, FadeC(COL_GOLD, 0.9f));
+    DrawTextSpacedL("SCORE", VW - 300, 28, 22, FadeC(WHITE, 0.85f), 5);
+    std::string scoreStr = FormatNum(score.score);
+    DrawTextL(scoreStr.c_str(), VW - 52 - TextW(scoreStr.c_str(), 62, true), 56,
+              62, COL_PALE, true);
+    DrawTextSpacedL("ACCURACY", VW - 300, 132, 20, FadeC(WHITE, 0.8f), 4);
     snprintf(buf, sizeof buf, "%.2f%%", score.Accuracy());
-    DrawTextL(buf, VW - 52 - TextW(buf, 30), 148, 30, COL_CYAN);
+    DrawTextL(buf, VW - 52 - TextW(buf, 40, true), 156, 40, COL_CYAN, true);
+    if (score.combo >= 2) {
+        snprintf(buf, sizeof buf, "%d", score.combo);
+        DrawTextC(buf, CX, 906, 66, COL_PALE, true);
+        DrawTextSpacedC("COMBO", CX, 982, 21, FadeC(COL_GOLD, 0.9f), 7);
+    }
     if (lastJudge != Judge::None && time - lastJudgeAt < 0.55) {
         Color jc = lastJudge == Judge::Perfect ? COL_GOLD :
                    lastJudge == Judge::Great ? COL_CYAN :
                    lastJudge == Judge::Miss ? Color{240,130,140,255} : COL_PALE;
         float a = 1.0f - (float)(time - lastJudgeAt) / 0.55f;
-        DrawTextC(JudgeName(lastJudge), CX, CY + RING_R + 78, 58, FadeC(jc, a), true);
+        DrawTextSpacedC(JudgeName(lastJudge), CX, 838, 58, FadeC(jc, a), 5, true);
     }
     DrawTextC("Q W E / A D / Z X C 八方向 · 滑鼠點擊方向 · 空白鍵 SKY · ESC 暫停",
-              CX, VH - 46, 24, FadeC(WHITE, 0.65f));
+              CX, VH - 42, 23, FadeC(WHITE, 0.6f));
     if (!songStarted) {
         int c = (int)ceil(countdown);
         if (c >= 1) { char b[8]; snprintf(b, sizeof b, "%d", c);

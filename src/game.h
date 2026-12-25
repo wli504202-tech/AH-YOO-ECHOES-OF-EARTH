@@ -33,6 +33,14 @@ struct Game {
 
     Texture2D bgTitle{}, bgLobby{}, bgChapter{}, bgSong{}, bgPlay{}, avatar{};
     Texture2D bgLobby3{}, bgSettings3{}, bgMods3{}, bgShop3{}, astraTex{}, chestTex{};
+    // phase 4 preview-matched backgrounds:
+    // 0 lobby 1 settings 2 mods 3 modsongs 4 story 5 missions 6 shop
+    // 7 dev 8 title/loading 9 play/result
+    Texture2D bg4[10]{}; bool bg4Ok[10] = {0};
+    Texture2D artChapter[4]{}; bool artChapterOk[4] = {0,0,0,0};
+    Texture2D artAstraFace{}, artModLeft{}, artChest4{};
+    bool artAstraFaceOk = false, artModLeftOk = false, artChest4Ok = false;
+    void DrawBg4(int idx, Texture2D fallback, bool fallbackOk, float darken = 0.0f);
     std::map<std::string, Texture2D> shopArt;
     bool tex3Ok[6] = {0,0,0,0,0,0};
     RenderTexture2D canvas{}; bool canvasOk = false;
@@ -83,6 +91,7 @@ struct Game {
     // mods
     std::vector<ModInfo> mods; bool modsScanned = false;
     int modSel = 0, modSongSel = 0;
+    int modTab = 0; std::string modFilter; bool modFilterEdit = false;
     double modOpenAt = -9; int modOpenIdx = -1;   // golden-ring expand anim
     double irisAt = -9; bool irisToLoading = false;
     std::string modalMsg; double modalUntil = 0;  // install success/failure
@@ -124,6 +133,10 @@ struct Game {
     bool profilePopup = false, editingName = false;
     std::string cloudStatus;
     void StartGoogleLogin();
+    // Builds the outh-account login URL (pure; selftest-verified, no login).
+    std::string BuildGoogleAuthUrl(const std::string& redirect,
+                                   const std::string& state,
+                                   const std::string& verifier);
     void PollGoogleLogin();
     bool CloudPull(std::string& err);
     bool CloudPush(std::string& err);

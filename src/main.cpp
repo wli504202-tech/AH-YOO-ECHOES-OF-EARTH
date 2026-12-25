@@ -265,6 +265,22 @@ static int SelfTest() {
         check(g3.save.currency == kCoinCap && !g3.save.owned.count("hacked"),
               "cloud tampered data rejected on apply");
     }
+    {
+        // Google login URL assembly (outh-account relay; no real login)
+        Game g;
+        std::string url = g.BuildGoogleAuthUrl(
+            "http://127.0.0.1:54321/oauth2callback", "test-state", "test-verifier");
+        printf("[auth] selftest URL: %s\n", url.c_str());
+        check(url.rfind("https://ahyoo-gamer-v3.pages.dev/#/outh-account?", 0) == 0 &&
+              url.find("client_id=775151356322-") != std::string::npos &&
+              url.find("redirect_uri=http%3A%2F%2F127.0.0.1%3A54321%2Foauth2callback") != std::string::npos &&
+              url.find("state=test-state") != std::string::npos &&
+              url.find("code_challenge=") != std::string::npos &&
+              url.find("code_challenge_method=S256") != std::string::npos &&
+              url.find("scope=openid%20email%20profile") != std::string::npos &&
+              url.find("app=echoes-of-earth") != std::string::npos,
+              "google outh-account login URL assembly");
+    }
     printf(fails ? "SELFTEST FAILED (%d)\n" : "SELFTEST ALL PASS\n", fails);
     return fails ? 1 : 0;
 }
@@ -307,9 +323,11 @@ int main(int argc, char** argv) {
     game.Init(FindAssets());
     if (!shotScreen.empty()) {
         game.shotMode = true; game.shotScreen = shotScreen; game.shotPath = shotPath;
-        if (shotScreen == "title") game.Go(Screen::Title);
+        if (shotScreen == "title" || shotScreen == "loading") game.Go(Screen::Title);
         else if (shotScreen == "lobby") game.Go(Screen::Lobby);
-        else if (shotScreen == "chapter") game.Go(Screen::Chapter);
+        else if (shotScreen == "chapter" || shotScreen == "story") {
+            game.chapterStoryMode = true; game.Go(Screen::Chapter);
+        }
         else if (shotScreen == "song") { game.songMode = 0; game.BuildSongList(); game.Go(Screen::SongSelect); }
         else if (shotScreen == "extra") { game.songMode = 2; game.BuildSongList(); game.Go(Screen::SongSelect); }
         else if (shotScreen == "settings") game.Go(Screen::Settings);

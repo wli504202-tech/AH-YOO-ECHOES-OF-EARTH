@@ -32,6 +32,18 @@ void Game::Init(const std::string& assetDir) {
     avatar    = LoadTex(assets + "/images/avatar_circle.png", texOk[5]);
     for (int i = 0; i < 4; i++)
         portals[i] = LoadTex(assets + "/images/portal" + std::to_string(i + 1) + ".jpg", portalOk[i]);
+    {
+        static const char* bg4Names[10] = {"lobby", "settings", "mods", "modsongs",
+            "story", "missions", "shop", "dev", "title", "play"};
+        for (int i = 0; i < 10; i++)
+            bg4[i] = LoadTex(assets + "/images/bg4_" + bg4Names[i] + ".jpg", bg4Ok[i]);
+        for (int i = 0; i < 4; i++)
+            artChapter[i] = LoadTex(assets + "/images/art_chapter" +
+                                    std::to_string(i + 1) + ".jpg", artChapterOk[i]);
+        artAstraFace = LoadTex(assets + "/images/art_astra_face.jpg", artAstraFaceOk);
+        artModLeft = LoadTex(assets + "/images/art_modsong_left.jpg", artModLeftOk);
+        artChest4 = LoadTex(assets + "/images/art_chest4.png", artChest4Ok);
+    }
     bgLobby3 = LoadTex(assets + "/images/bg_lobby3.jpg", tex3Ok[0]);
     bgSettings3 = LoadTex(assets + "/images/bg_settings3.jpg", tex3Ok[1]);
     bgMods3 = LoadTex(assets + "/images/bg_mods3.jpg", tex3Ok[2]);
@@ -109,6 +121,17 @@ void Game::DrawBg(Texture2D tex, bool ok, float darken) {
         }
     }
     if (darken > 0) DrawRectangle(0, 0, (int)VW, (int)VH, FadeC(BLACK, darken));
+}
+void Game::DrawBg4(int idx, Texture2D fallback, bool fallbackOk, float darken) {
+    // Phase-4 backgrounds are exact 1920x1080: draw 1:1, no drift, so the
+    // sharp preview art aligns with the measured UI coordinates.
+    if (idx >= 0 && idx < 10 && bg4Ok[idx]) {
+        DrawTexturePro(bg4[idx], {0, 0, (float)bg4[idx].width, (float)bg4[idx].height},
+                       {0, 0, VW, VH}, {0, 0}, 0, WHITE);
+        if (darken > 0) DrawRectangle(0, 0, (int)VW, (int)VH, FadeC(BLACK, darken));
+    } else {
+        DrawBg(fallback, fallbackOk, darken);
+    }
 }
 void Game::Go(Screen s) {
     screen = s;
@@ -281,52 +304,100 @@ void Game::ScrBoot(float dt) {
 }
 void Game::ScrTitle(float dt) {
     (void)dt;
-    DrawBg(bgTitle, texOk[0], 0.08f);
-    DrawRectangleGradientV(0, 620, (int)VW, 460, FadeC(BLACK, 0), FadeC(BLACK, 0.72f));
-    DrawIcon(Icon::Star, VW/2, 700, 26, COL_GOLD);
-    DrawLineEx({VW/2 - 520, 700}, {VW/2 - 60, 700}, 1.6f, FadeC(COL_GOLD, 0.8f));
-    DrawLineEx({VW/2 + 60, 700}, {VW/2 + 520, 700}, 1.6f, FadeC(COL_GOLD, 0.8f));
-    DrawTextC("AH YOO~ : ECHOES OF EARTH", VW/2, 735, 76, COL_PALE, true);
-    DrawTextC("阿 柚 ： 地 球 的 回 聲", VW/2, 828, 34, FadeC(COL_CYAN, 0.95f));
-    float blink = 0.55f + 0.45f * sinf((float)time * 2.4f);
-    DrawTextC("點擊任意地方開始遊戲", VW/2, 925, 34, FadeC(WHITE, blink));
-    DrawTextL("v0.3.0", 36, VH - 52, 24, FadeC(WHITE, 0.7f));
+    // Preview 09 measured layout: golden oval ring, ASTRA right reaching
+    // for the star over the earth arc, big serif title left-center,
+    // 點擊開始遊戲 with gold rules, loading bar along the bottom.
+    DrawBg4(8, bgTitle, texOk[0], 0.0f);
+    // top-left brand + real version
+    DrawIcon(Icon::Earth, 62, 58, 27, COL_GOLD);
+    DrawTextSpacedL("AH YOO~", 104, 30, 34, COL_PALE, 3, true);
+    DrawTextL("ECHOES OF EARTH", 106, 72, 21, FadeC(COL_CYAN, 0.9f));
+    DrawLineEx({330, 34}, {330, 92}, 1.4f, FadeC(WHITE, 0.35f));
+    DrawTextL("v0.3.1", 352, 46, 26, FadeC(WHITE, 0.85f));
+    // top-right round icon buttons (settings / account)
+    struct TopBtn { Icon icon; Screen target; };
+    const TopBtn tops[2] = {{Icon::Gear, Screen::Settings}, {Icon::Star, Screen::Account}};
+    for (int i = 0; i < 2; i++) {
+        float bx = 1768 + i * 84, by = 62;
+        bool h = MouseInCircle(mouse, bx, by, 34);
+        DrawCircleV({bx, by}, 34, FadeC(COL_INK, 0.75f));
+        DrawThinRing(bx, by, 34, h ? COL_CYAN : FadeC(COL_GOLD, 0.8f), 2.0f);
+        if (i == 1 && texOk[5])
+            DrawTexturePro(avatar, {0,0,(float)avatar.width,(float)avatar.height},
+                           {bx - 30, by - 30, 60, 60}, {0,0}, 0, WHITE);
+        else
+            DrawIcon(tops[i].icon, bx, by, 19, COL_PALE);
+        if (h && click) {
+            if (tops[i].target == Screen::Settings) settingsReturn = Screen::Title;
+            Go(tops[i].target);
+            return;
+        }
+    }
+    // title block left-center (preview ASTRA position)
+    float tx = 610;
+    DrawTextSpacedC("RHYTHM OF THE STARS", tx, 268, 27, FadeC(COL_GOLD, 0.95f), 8);
+    DrawGoldRule(tx, 322, 330);
+    DrawTextC("AH YOO~", tx, 340, 176, COL_PALE, true);
+    DrawTextSpacedC("阿 柚 ： 地 球 的 回 聲", tx, 532, 40, FadeC(WHITE, 0.95f), 6);
+    DrawGoldRule(tx, 606, 250);
+    DrawTextSpacedC("ECHOES OF EARTH", tx, 628, 27, FadeC(COL_CYAN, 0.95f), 7);
+    float blink = 0.6f + 0.4f * sinf((float)time * 2.4f);
+    DrawLineEx({tx - 360, 742}, {tx - 210, 742}, 1.6f, FadeC(COL_GOLD, blink));
+    DrawLineEx({tx + 210, 742}, {tx + 360, 742}, 1.6f, FadeC(COL_GOLD, blink));
+    DrawTextC("點擊開始遊戲", tx, 712, 52, FadeC(Color{255, 232, 180, 255}, blink), true);
+    DrawTextSpacedC("CLICK TO START", tx, 780, 22, FadeC(WHITE, 0.8f * blink), 6);
+    // bottom loading bar (assets are loaded; bar reflects real readiness)
+    DrawLineEx({300, 1002}, {1620, 1002}, 2, FadeC(WHITE, 0.3f));
+    DrawLineEx({300, 1002}, {1620, 1002}, 3.4f, COL_GOLD);
+    DrawIcon(Icon::Star, 300, 1002, 13, COL_GOLD);
+    DrawIcon(Icon::Star, 1620, 1002, 13, COL_GOLD);
+    DrawTextC("載入完成", VW/2, 1018, 27, COL_PALE);
+    DrawTextSpacedC("LOADING COMPLETE", VW/2, 1050, 17, FadeC(COL_GOLD, 0.85f), 5);
+    // bottom-left sound note, bottom-right credit
+    DrawIcon(Icon::Note, 78, 942, 26, COL_GOLD);
+    DrawTextL("SOUND / LIGHT / TIME", 122, 918, 22, FadeC(WHITE, 0.85f));
+    DrawTextL("八方星環 · 真音訊時鐘判定", 122, 950, 23, FadeC(COL_CYAN, 0.85f));
+    DrawTextL("© AHYOO GAMER", 1652, 1018, 23, FadeC(WHITE, 0.8f));
+    DrawTextL("ALL RIGHTS RESERVED", 1652, 1048, 18, FadeC(WHITE, 0.6f));
     if (click || IsKeyPressed(KEY_SPACE) || IsKeyPressed(KEY_ENTER)) {
         SpawnParticles({VW/2, VH/2}, 90, COL_GOLD, 420);
         Go(Screen::Lobby);
     }
 }
 
+
 // ---------------- Lobby (circular star-ring menu, all buttons) ----------------
 struct MenuItem { const char* label; const char* sub; Icon icon; Screen target; int songMode; };
 static const MenuItem kMenu[13] = {
     {"開始遊戲", "START GAME · 開始你的旅程", Icon::Play, Screen::Chapter, 0},
-    {"故事模式", "STORY MODE · 章節與劇情", Icon::Book, Screen::Chapter, 0},
-    {"劇情", "STORY · 對話回顧", Icon::Heart, Screen::StoryList, 0},
-    {"任務", "MISSIONS · 每日任務", Icon::Calendar, Screen::Missions, 0},
-    {"季節", "SEASON · 季節活動", Icon::Earth, Screen::Season, 0},
-    {"模組", "MODS · 自製歌曲與 Lua", Icon::Diamond, Screen::Mods, 0},
-    {"商店", "SHOP · 小小奇蹟商店", Icon::Bag, Screen::Shop, 0},
-    {"活動", "EVENT · 限時活動", Icon::Star, Screen::Event, 0},
-    {"收藏", "COLLECTION · 收藏與角色", Icon::Note, Screen::Collection, 0},
-    {"成就", "ACHIEVEMENTS · 成就紀錄", Icon::Trophy, Screen::Achievements, 0},
-    {"自由遊玩", "FREE PLAY · 自由演奏", Icon::Music, Screen::SongSelect, 1},
     {"設定", "SETTINGS · 完整設定", Icon::Gear, Screen::Settings, 0},
     {"回報", "REPORT · 回報問題", Icon::Bell, Screen::Report, 0},
+    {"自由遊玩", "FREE PLAY · 自由演奏", Icon::Music, Screen::SongSelect, 1},
+    {"模組", "MODS · 自製歌曲與 Lua", Icon::Diamond, Screen::Mods, 0},
+    {"成就", "ACHIEVEMENTS · 成就紀錄", Icon::Trophy, Screen::Achievements, 0},
+    {"收藏", "COLLECTION · 收藏與角色", Icon::Note, Screen::Collection, 0},
+    {"活動", "EVENT · 限時活動", Icon::Star, Screen::Event, 0},
+    {"商店", "SHOP · 小小奇蹟商店", Icon::Bag, Screen::Shop, 0},
+    {"季節", "SEASON · 季節活動", Icon::Earth, Screen::Season, 0},
+    {"任務", "MISSIONS · 每日任務", Icon::Calendar, Screen::Missions, 0},
+    {"劇情", "STORY · 對話回顧", Icon::Heart, Screen::StoryList, 0},
+    {"故事模式", "STORY MODE · 章節與劇情", Icon::Book, Screen::Chapter, 0},
 };
 void Game::ScrLobby(float dt) {
     (void)dt;
-    // Preview 01 layout: gold star ring left-center, circular glass buttons,
-    // selected enlarged at top, big feature name in ring center, ASTRA right.
-    DrawBg(bgLobby3, tex3Ok[0], 0.0f);
+    // Preview 01 measured layout (1920x1080): golden ring center (665,560)
+    // R=395, selected button enlarged at top, ASTRA standee right, player
+    // pill top-right. 13 real buttons ride the ring (preview shows 10).
+    DrawBg4(0, bgLobby3, tex3Ok[0], 0.0f);
     if (IsKeyPressed(KEY_F3) && !devConfirm) { devConfirm = true; audio.PlayUi(1); }
-    float cx = 720, cy = 560, R = 355;
-    DrawThinRing(cx, cy, R, FadeC(COL_GOLD, 0.65f), 2.2f);
-    DrawThinRing(cx, cy, R - 58, FadeC(COL_GOLD, 0.30f), 1.4f);
-    DrawThinRing(cx, cy, R + 46, FadeC(COL_CYAN, 0.22f), 1.2f);
+    const float cx = 665, cy = 560, R = 395;
+    // golden star ring (double hairline + tick marks, preview)
+    DrawThinRing(cx, cy, R, FadeC(COL_GOLD, 0.8f), 2.4f);
+    DrawThinRing(cx, cy, R - 64, FadeC(COL_GOLD, 0.38f), 1.4f);
+    DrawThinRing(cx, cy, R + 52, FadeC(COL_CYAN, 0.2f), 1.2f);
     for (int i = 0; i < 72; i++) {
-        float a = i * 6.28318f / 72 + (float)time * 0.015f;
-        float r1 = R + 46, r2 = R + (i % 6 == 0 ? 68 : 56);
+        float a = i * 6.28318f / 72 + (float)time * 0.012f;
+        float r1 = R + 52, r2 = R + (i % 6 == 0 ? 76 : 64);
         DrawLineEx({cx + cosf(a) * r1, cy + sinf(a) * r1},
                    {cx + cosf(a) * r2, cy + sinf(a) * r2}, 1.4f, FadeC(COL_GOLD, 0.5f));
     }
@@ -342,7 +413,7 @@ void Game::ScrLobby(float dt) {
     for (int i = 0; i < 13; i++) {
         float a = -1.5708f + i * 6.28318f / 13;
         float x = cx + cosf(a) * R, y = cy + sinf(a) * R;
-        float r = (i == lobbyHover) ? 92 : 57;
+        float r = (i == lobbyHover) ? 104 : 62;
         if (MouseInCircle(mouse, x, y, r)) hover = i;
     }
     if (hover >= 0 && hover != lobbyHover && !devConfirm) { lobbyHover = hover; audio.PlayUi(0); }
@@ -350,7 +421,7 @@ void Game::ScrLobby(float dt) {
         float a = -1.5708f + i * 6.28318f / 13;
         SpawnParticles({cx + cosf(a) * R, cy + sinf(a) * R}, 26, COL_CYAN, 200);
         audio.PlayUi(1);
-        chapterStoryMode = (i == 1);
+        chapterStoryMode = std::string(kMenu[i].label) == "故事模式";
         if (kMenu[i].target == Screen::SongSelect) { songMode = kMenu[i].songMode; BuildSongList(); }
         if (kMenu[i].target == Screen::Settings) settingsReturn = Screen::Lobby;
         if (kMenu[i].target == Screen::Mods) RefreshMods();
@@ -360,143 +431,271 @@ void Game::ScrLobby(float dt) {
         float a = -1.5708f + i * 6.28318f / 13;
         float x = cx + cosf(a) * R, y = cy + sinf(a) * R;
         bool sel = i == lobbyHover;
-        float r = sel ? 92 : 57;
+        float r = sel ? 104 : 62;
         if (sel) {
-            DrawCircleV({x, y}, r + 22, FadeC(COL_GOLD, 0.20f));
-            DrawThinRing(x, y, r + 14, FadeC(COL_GOLD, 0.55f), 2.0f);
+            DrawCircleV({x, y}, r + 30, FadeC(COL_GOLD, 0.22f));
+            DrawThinRing(x, y, r + 16, FadeC(COL_GOLD, 0.6f), 2.0f);
         }
-        DrawCircleV({x, y}, r, FadeC(Color{18,22,52,255}, sel ? 0.88f : 0.72f));
-        DrawCircleV({x - r * 0.3f, y - r * 0.35f}, r * 0.45f, FadeC(WHITE, 0.10f));
-        DrawThinRing(x, y, r, FadeC(sel ? COL_GOLD : Color{200,210,240,255},
-                                    sel ? 1.0f : 0.75f), sel ? 3.6f : 2.2f);
-        DrawThinRing(x, y, r - 9, FadeC(COL_GOLD, 0.35f), 1.2f);
-        DrawIcon(kMenu[i].icon, x, y - (sel ? 26 : 8), sel ? 34 : 27,
-                 sel ? COL_PALE : FadeC(COL_GOLD, 0.95f));
+        DrawCircleV({x, y}, r, FadeC(Color{14, 18, 48, 255}, sel ? 0.9f : 0.78f));
+        DrawCircleV({x - r * 0.32f, y - r * 0.38f}, r * 0.42f, FadeC(WHITE, 0.12f));
+        DrawThinRing(x, y, r, FadeC(sel ? COL_GOLD : Color{205, 214, 242, 255},
+                                    sel ? 1.0f : 0.8f), sel ? 3.8f : 2.2f);
+        DrawThinRing(x, y, r - 10, FadeC(COL_GOLD, 0.4f), 1.2f);
+        DrawIcon(kMenu[i].icon, x, y - (sel ? 30 : 10), sel ? 40 : 30,
+                 sel ? COL_PALE : FadeC(COL_GOLD, 0.98f));
         if (sel) {
-            DrawTextC(kMenu[i].label, x, y + 16, 34, COL_PALE, true);
+            DrawTextC(kMenu[i].label, x, y + 22, 38, COL_PALE, true);
+            std::string en = kMenu[i].sub;
+            size_t dot = en.find(" · ");
+            if (dot != std::string::npos) en = en.substr(0, dot);
+            DrawTextSpacedC(en.c_str(), x, y + 66, 16, FadeC(COL_GOLD, 0.9f), 3);
         } else {
-            DrawTextC(kMenu[i].label, x, y + r + 8, 25, FadeC(WHITE, 0.92f));
+            // label under the circle, shadowed like the preview
+            DrawTextC(kMenu[i].label, x + 2, y + r + 10, 28, FadeC(BLACK, 0.75f));
+            DrawTextC(kMenu[i].label, x, y + r + 8, 28, FadeC(WHITE, 0.95f));
         }
         if (sel && click && hover == i && !devConfirm && !profilePopup) activate(i);
     }
     if (IsKeyPressed(KEY_ENTER) && !devConfirm && !profilePopup) activate(lobbyHover);
-    // ring center: big feature name + english + subtitle (preview)
-    DrawIcon(Icon::Star, cx, cy - 96, 22, COL_GOLD);
-    DrawLineEx({cx - 230, cy - 96}, {cx - 44, cy - 96}, 1.6f, FadeC(COL_GOLD, 0.8f));
-    DrawLineEx({cx + 44, cy - 96}, {cx + 230, cy - 96}, 1.6f, FadeC(COL_GOLD, 0.8f));
-    DrawTextC(kMenu[lobbyHover].label, cx, cy - 58, 76, COL_PALE, true);
-    DrawLineEx({cx - 210, cy + 42}, {cx + 210, cy + 42}, 1.8f, FadeC(COL_GOLD, 0.85f));
-    DrawTextC(kMenu[lobbyHover].sub, cx, cy + 62, 28, FadeC(COL_CYAN, 0.95f));
-    // top-left logo (real game name, not preview fake text)
-    DrawIcon(Icon::Star, 66, 62, 26, COL_GOLD);
-    DrawTextL("ECHOES OF EARTH", 108, 34, 34, COL_PALE, true);
-    DrawTextL("阿柚：地球的回聲 · 星夜大廳", 110, 76, 24, FadeC(COL_CYAN, 0.9f));
-    // top-right player bar: real save data (preview fake Lv.48/12580 removed)
-    Rectangle bar{1180, 28, 712, 92};
-    DrawRectangleRec(bar, FadeC(COL_INK, 0.78f));
-    DrawRectangleLinesEx(bar, 1.8f, FadeC(COL_GOLD, 0.65f));
+    // ring center: big feature name (preview 開始遊戲 / START GAME / subtitle)
+    DrawGoldRule(cx, cy - 108, 240);
+    DrawTextC(kMenu[lobbyHover].label, cx, cy - 78, 92, COL_PALE, true);
+    {
+        // split "START GAME · 開始你的旅程" into english + chinese lines
+        std::string sub = kMenu[lobbyHover].sub;
+        size_t dot = sub.find(" · ");
+        std::string en = dot == std::string::npos ? sub : sub.substr(0, dot);
+        std::string zh = dot == std::string::npos ? "" : sub.substr(dot + 4);
+        DrawTextSpacedC(en.c_str(), cx, cy + 38, 27, FadeC(COL_GOLD, 0.95f), 7);
+        if (!zh.empty()) DrawTextC(zh.c_str(), cx, cy + 84, 31, FadeC(WHITE, 0.92f));
+    }
+    // top-left logo (real game name)
+    DrawIcon(Icon::Star, 62, 58, 27, COL_GOLD);
+    DrawTextSpacedL("ECHOES OF EARTH", 104, 30, 35, COL_PALE, 3, true);
+    DrawTextL("阿柚：地球的回聲 · 星夜大廳", 106, 76, 25, FadeC(COL_CYAN, 0.92f));
+    // top-right player pill: avatar+name+level (click = Google account page),
+    // coins, diamonds, gear. Real save data only.
+    Rectangle bar{1122, 20, 776, 92};
+    DrawPill(bar, FadeC(Color{10, 12, 38, 255}, 0.82f), FadeC(COL_GOLD, 0.65f), 1.8f);
+    Rectangle profileHit{bar.x + 8, bar.y + 6, 330, 80};
+    bool profileHover = MouseInRect(mouse, profileHit);
+    if (profileHover) DrawPill(profileHit, FadeC(COL_GOLD, 0.16f), FadeC(COL_GOLD, 0.9f), 2.0f);
     if (texOk[5]) DrawTexturePro(avatar, {0,0,(float)avatar.width,(float)avatar.height},
-                                  {bar.x + 14, bar.y + 10, 72, 72}, {0,0}, 0, WHITE);
-    DrawThinRing(bar.x + 50, bar.y + 46, 39, COL_GOLD, 2.4f);
-    bool avatarHover = MouseInCircle(mouse, bar.x + 50, bar.y + 46, 42);
-    if (avatarHover && click) Go(Screen::Account);
-    DrawTextL(save.playerName.c_str(), bar.x + 104, bar.y + 12, 32, COL_PALE);
-    char buf[128];
+                                  {bar.x + 16, bar.y + 10, 72, 72}, {0,0}, 0, WHITE);
+    else DrawIcon(Icon::Star, bar.x + 52, bar.y + 46, 30, COL_GOLD);
+    DrawThinRing(bar.x + 52, bar.y + 46, 40, profileHover ? COL_CYAN : COL_GOLD, 2.6f);
+    DrawTextL(save.playerName.c_str(), bar.x + 104, bar.y + 10, 33, COL_PALE);
+    char buf[160];
+    bool signedIn = !save.googleSub.empty();
     snprintf(buf, sizeof buf, "Lv. %d", save.playerLevel);
-    DrawTextL(buf, bar.x + 104, bar.y + 52, 25, COL_CYAN);
-    DrawLineEx({bar.x + 104, bar.y + 84}, {bar.x + 104 + 150, bar.y + 84}, 3,
-               FadeC(WHITE, 0.25f));
+    DrawTextL(buf, bar.x + 104, bar.y + 50, 25, COL_CYAN);
     float expFrac = (save.playCount % 5) / 5.0f;
-    DrawLineEx({bar.x + 104, bar.y + 84}, {bar.x + 104 + 150 * expFrac, bar.y + 84}, 3.4f,
+    DrawLineEx({bar.x + 176, bar.y + 66}, {bar.x + 176 + 118, bar.y + 66}, 5,
+               FadeC(WHITE, 0.22f));
+    DrawLineEx({bar.x + 176, bar.y + 66}, {bar.x + 176 + 118 * expFrac, bar.y + 66}, 5,
                COL_GOLD);
-    DrawIcon(Icon::Coin, bar.x + 330, bar.y + 46, 19, COL_GOLD);
-    snprintf(buf, sizeof buf, "%ld", save.currency);
-    DrawTextL(buf, bar.x + 362, bar.y + 30, 31, COL_PALE);
-    DrawIcon(Icon::Diamond, bar.x + 510, bar.y + 46, 18, COL_CYAN);
-    snprintf(buf, sizeof buf, "%ld", save.diamonds);
-    DrawTextL(buf, bar.x + 540, bar.y + 30, 31, COL_PALE);
-    bool gearHover = MouseInCircle(mouse, bar.x + 662, bar.y + 46, 32);
-    DrawCircleV({bar.x + 662, bar.y + 46}, 32, FadeC(COL_INK, 0.85f));
-    DrawThinRing(bar.x + 662, bar.y + 46, 32, gearHover ? COL_CYAN : COL_GOLD, 2.2f);
-    DrawIcon(Icon::Gear, bar.x + 662, bar.y + 46, 19, COL_PALE);
+    DrawTextL(signedIn ? "Google 已綁定" : "點擊登入 Google",
+              bar.x + 104, bar.y + 74, 18,
+              profileHover ? COL_CYAN : FadeC(WHITE, 0.62f));
+    if (profileHover && click && !devConfirm) { audio.PlayUi(1); Go(Screen::Account); }
+    DrawLineEx({bar.x + 352, bar.y + 18}, {bar.x + 352, bar.y + 74}, 1.4f,
+               FadeC(WHITE, 0.3f));
+    DrawIcon(Icon::Coin, bar.x + 392, bar.y + 46, 20, COL_GOLD);
+    DrawTextL(FormatNum(save.currency).c_str(), bar.x + 424, bar.y + 29, 33, COL_PALE);
+    DrawThinRing(bar.x + 540, bar.y + 46, 17, FadeC(COL_GOLD, 0.85f), 2.0f);
+    DrawTextC("+", bar.x + 540, bar.y + 31, 30, COL_GOLD);
+    if (MouseInCircle(mouse, bar.x + 540, bar.y + 46, 20) && click) Go(Screen::Shop);
+    DrawIcon(Icon::Diamond, bar.x + 592, bar.y + 46, 19, COL_CYAN);
+    DrawTextL(FormatNum(save.diamonds).c_str(), bar.x + 622, bar.y + 29, 33, COL_PALE);
+    bool gearHover = MouseInCircle(mouse, bar.x + 728, bar.y + 46, 34);
+    DrawCircleV({bar.x + 728, bar.y + 46}, 34, FadeC(COL_INK, 0.88f));
+    DrawThinRing(bar.x + 728, bar.y + 46, 34, gearHover ? COL_CYAN : COL_GOLD, 2.2f);
+    DrawIcon(Icon::Gear, bar.x + 728, bar.y + 46, 20, COL_PALE);
     if (gearHover && click) { settingsReturn = Screen::Lobby; Go(Screen::Settings); }
-    // ASTRA caption + bottom-right links (preview)
-    DrawTextL("A S T R A", 1560, VH - 168, 40, COL_PALE, true);
-    DrawTextL("星際情緒觀測員", 1592, VH - 118, 27, FadeC(COL_CYAN, 0.92f));
-    const char* links[] = {"公告", "版本 v0.3.0", "問題回報"};
-    float lx = 1400;
+    // bottom bar: real clock left, ENTER hint center, links right
+    {
+        std::time_t t = std::time(nullptr); std::tm tmv{};
+#ifdef _WIN32
+        localtime_s(&tmv, &t);
+#else
+        localtime_r(&t, &tmv);
+#endif
+        snprintf(buf, sizeof buf, "%02d:%02d", tmv.tm_hour, tmv.tm_min);
+        DrawIcon(Icon::Star, 58, VH - 66, 15, FadeC(COL_GOLD, 0.9f));
+        DrawTextL(buf, 86, VH - 84, 30, COL_PALE);
+        DrawTextL("星圖觀測中 · F3 開發者模式", 86, VH - 48, 23, FadeC(WHITE, 0.75f));
+    }
+    DrawTextC("按下  ENTER  開始", cx, cy + 150, 25, FadeC(WHITE, 0.72f));
+    const char* links[] = {"公告", "版本 v0.3.1", "問題回報"};
+    Icon linkIcons[] = {Icon::Bell, Icon::Book, Icon::Star};
+    float lx = 1390;
     for (int i = 0; i < 3; i++) {
-        float w = TextW(links[i], 27);
-        bool h = MouseInRect(mouse, {lx, VH - 62, w, 36});
-        DrawTextL(links[i], lx, VH - 60, 27, h ? COL_CYAN : FadeC(WHITE, 0.9f));
+        float w = TextW(links[i], 27) + 44;
+        bool h = MouseInRect(mouse, {lx, VH - 66, w, 40});
+        DrawIcon(linkIcons[i], lx + 16, VH - 46, 15, h ? COL_CYAN : COL_GOLD);
+        DrawTextL(links[i], lx + 40, VH - 62, 27, h ? COL_CYAN : FadeC(WHITE, 0.92f));
         if (h && click && !devConfirm) {
             if (i == 0) Go(Screen::Event);
-            else if (i == 1) ShowToast("AH YOO~ : ECHOES OF EARTH v0.3.0");
+            else if (i == 1) ShowToast("AH YOO~ : ECHOES OF EARTH v0.3.1");
             else Go(Screen::Report);
         }
-        lx += w + 52;
+        lx += w + 30;
     }
-    DrawTextL("按下 ENTER 開始 · F3 開發者模式", 56, VH - 58, 25, FadeC(WHITE, 0.8f));
 }
 
 // ---------------- Chapter select (4 entries) ----------------
 void Game::ScrChapter(float dt) {
     (void)dt;
-    DrawBg(bgChapter, texOk[2], 0.10f);
-    DrawTextC(chapterStoryMode ? "—  故事模式 STORY MODE  —" : "—  CHAPTER SELECT  —", VW/2, 44, 40, COL_PALE, true);
-    DrawTextC("選擇你要演奏的故事", VW/2, 96, 26, FadeC(COL_CYAN, 0.9f));
-    struct Ch { const char* no; const char* name; const char* sub; bool open; int mode; };
+    // Preview 05 measured layout: title top-left, four tall chapter cards
+    // (x 245/655/1065/1475, w370, y150 h620), ASTRA dialogue panel below,
+    // 劇情回顧 / 開始章節 pill buttons bottom-right.
+    DrawBg4(4, bgChapter, texOk[2], 0.0f);
+    DrawIcon(Icon::Star, 58, 58, 24, COL_GOLD);
+    DrawTextL(chapterStoryMode ? "故事模式" : "章節選擇", 96, 22, 62, COL_PALE, true);
+    DrawTextSpacedL("STORY", 100, 94, 24, COL_GOLD, 8);
+    DrawTextL("第一章 · 在星光未眠之夜", 100, 130, 26, FadeC(COL_CYAN, 0.92f));
+    // top-right: help / settings / real currency
+    char buf[128];
+    float rx = 1452;
+    DrawThinRing(rx, 56, 30, FadeC(COL_GOLD, 0.8f), 2.0f);
+    DrawTextC("?", rx, 38, 34, COL_PALE);
+    bool gearH = MouseInCircle(mouse, rx + 84, 56, 30);
+    DrawThinRing(rx + 84, 56, 30, gearH ? COL_CYAN : FadeC(COL_GOLD, 0.8f), 2.0f);
+    DrawIcon(Icon::Gear, rx + 84, 56, 18, COL_PALE);
+    if (gearH && click) { settingsReturn = Screen::Chapter; Go(Screen::Settings); return; }
+    DrawIcon(Icon::Coin, rx + 170, 56, 18, COL_GOLD);
+    DrawTextL(FormatNum(save.currency).c_str(), rx + 200, 40, 31, COL_PALE);
+    DrawIcon(Icon::Diamond, rx + 300, 56, 17, COL_CYAN);
+    DrawTextL(FormatNum(save.diamonds).c_str(), rx + 330, 40, 31, COL_PALE);
+
+    struct Ch { const char* no; const char* name; const char* sub; const char* desc;
+                bool open; int mode; };
     static const Ch chs[4] = {
-        {"CHAPTER 1", "HEAL YOUR HEART", "治療你的心情", true, 0},
-        {"CHAPTER 2", "FIND YOUR JOY", "給自己歡樂吧", false, -1},
-        {"CHAPTER 3", "RECALL THE WORLD", "召回世界的美好", false, -1},
-        {"EXTRA", "遊玩更多", "額外歌曲 E01–E09", true, 2},
+        {"CHAPTER 01", "HEAL\nYOUR HEART", "治癒你的心",
+         "在遙遠的星海邊，學會與自己和解。", true, 0},
+        {"CHAPTER 02", "FIND\nYOUR JOY", "尋找你的快樂",
+         "尚未解鎖", false, -1},
+        {"CHAPTER 03", "RECALL\nTHE WORLD", "回憶世界",
+         "尚未解鎖", false, -1},
+        {"EXTRA", "遊玩\n更多", "MORE STORIES",
+         "額外歌曲 E01–E09", true, 2},
     };
-    float pw = 400, ph = 720, gap = 36;
-    float x0 = (VW - (pw * 4 + gap * 3)) / 2, y0 = 190;
+    const float pw = 330, ph = 620, y0 = 150;
+    int selected = -1;
     for (int i = 0; i < 4; i++) {
-        float x = x0 + i * (pw + gap);
+        float x = 245 + i * 395;
         float shake = (i == lockShakeIdx && time < lockShakeUntil)
                       ? sinf((float)time * 55) * 7 : 0;
         Rectangle r{x + shake, y0, pw, ph};
         bool hover = MouseInRect(mouse, r);
-        // portal panel: color for open, grayscale wash for locked
-        Color tint = chs[i].open ? WHITE : Color{120, 122, 132, 255};
-        if (portalOk[i]) {
+        if (hover) selected = i;
+        // card art (preview crop; portal fallback), grey wash when locked
+        Color tint = chs[i].open ? WHITE : Color{198, 200, 214, 255};
+        if (artChapterOk[i]) {
+            DrawTexturePro(artChapter[i],
+                           {0, 0, (float)artChapter[i].width, (float)artChapter[i].height},
+                           r, {0,0}, 0, tint);
+        } else if (portalOk[i]) {
             DrawTexturePro(portals[i], {0, 0, (float)portals[i].width, (float)portals[i].height},
                            r, {0,0}, 0, tint);
         } else {
             DrawRectangleRec(r, chs[i].open ? Color{52,30,86,255} : Color{40,42,52,255});
         }
-        DrawRectangleGradientV((int)r.x, (int)(r.y + ph * 0.45f), (int)pw, (int)(ph * 0.55f),
-                               FadeC(BLACK, 0), FadeC(BLACK, 0.82f));
-        if (!chs[i].open) DrawRectangleRec(r, FadeC(Color{70,72,84,255}, 0.45f));
-        DrawRectangleLinesEx(r, hover && chs[i].open ? 3.4f : 2.0f,
-                             FadeC(chs[i].open ? COL_GOLD : Color{170,174,190,255}, hover ? 1.0f : 0.75f));
-        DrawIcon(chs[i].open ? (i == 3 ? Icon::Music : Icon::Heart) : Icon::Lock,
-                 r.x + pw/2, r.y + ph - 255, 34,
-                 chs[i].open ? COL_GOLD : Color{200,204,220,255});
-        DrawTextC(chs[i].no, r.x + pw/2, r.y + ph - 205, 30, FadeC(WHITE, 0.9f), true);
-        DrawTextC(chs[i].name, r.x + pw/2, r.y + ph - 162, i == 3 ? 46 : 34, COL_PALE, true);
-        DrawTextC(chs[i].sub, r.x + pw/2, r.y + ph - 108, 27, FadeC(COL_CYAN, 0.95f));
-        const char* badge = chs[i].open ? "已開放" : "尚未開放";
-        float bw = TextW(badge, 26) + 56;
-        DrawBlade({r.x + pw/2 - bw/2, r.y + ph - 62, bw, 42}, FadeC(COL_INK, 0.8f),
-                  FadeC(chs[i].open ? COL_GOLD : Color{170,174,190,255}, 0.85f), 14);
-        DrawTextC(badge, r.x + pw/2, r.y + ph - 54, 26, COL_PALE);
+        DrawRectangleGradientV((int)r.x, (int)r.y, (int)pw, 300,
+                               FadeC(BLACK, 0.2f), FadeC(BLACK, 0));
+        DrawRectangleGradientV((int)r.x, (int)(r.y + ph - 300), (int)pw, 300,
+                               FadeC(BLACK, 0), FadeC(BLACK, 0.34f));
+        if (!chs[i].open) DrawRectangleRec(r, FadeC(Color{66,68,82,255}, 0.07f));
+        DrawRectangleLinesEx(r, hover && chs[i].open ? 3.6f : 2.2f,
+                             FadeC(chs[i].open ? COL_GOLD : Color{175,178,195,255},
+                                   hover ? 1.0f : 0.85f));
+        DrawRectangleLinesEx({r.x + 7, r.y + 7, pw - 14, ph - 14}, 1.0f,
+                             FadeC(COL_GOLD, chs[i].open ? 0.4f : 0.18f));
+        DrawIcon(Icon::Star, r.x + pw/2, r.y + 34, 12, COL_GOLD);
+        DrawTextSpacedC(chs[i].no, r.x + pw/2, r.y + 56, 23,
+                        FadeC(WHITE, 0.9f), 5);
+        DrawTextC(chs[i].name, r.x + pw/2, r.y + 96, i == 3 ? 66 : 52,
+                  COL_PALE, true);
+        DrawTextC(chs[i].sub, r.x + pw/2, r.y + (i == 3 ? 248 : 232), 30,
+                  FadeC(WHITE, 0.92f));
+        if (chs[i].open) {
+            DrawTextC(chs[i].desc, r.x + pw/2, r.y + ph - 118, 25,
+                      FadeC(COL_CYAN, 0.95f));
+            if (i == 0) {
+                int read = 0;
+                for (auto& kv : save.storyRead) if (kv.second) read++;
+                for (int sIdx = 0; sIdx < 3; sIdx++)
+                    DrawIcon(Icon::Star, r.x + pw/2 - 44 + sIdx * 44, r.y + ph - 62,
+                             17, sIdx < (read + 1) / 2 ? COL_GOLD : FadeC(WHITE, 0.35f));
+                snprintf(buf, sizeof buf, "%02d / 06 段劇情", read);
+                DrawTextC(buf, r.x + pw/2, r.y + ph - 40, 22, FadeC(WHITE, 0.85f));
+            } else {
+                DrawIcon(Icon::Music, r.x + pw/2, r.y + ph - 62, 24, COL_GOLD);
+            }
+        } else {
+            DrawIcon(Icon::Lock, r.x + pw/2, r.y + 400, 42,
+                     Color{205, 208, 224, 255});
+            DrawTextC("尚未解鎖", r.x + pw/2, r.y + ph - 118, 32, COL_PALE);
+            DrawTextC("完成前置章節後開啟", r.x + pw/2, r.y + ph - 72, 24,
+                      FadeC(WHITE, 0.75f));
+        }
         if (hover && click) {
             if (chs[i].open) {
                 songMode = chs[i].mode; songSel = 0; BuildSongList();
+                audio.PlayUi(1);
                 Go(Screen::SongSelect);
-            } else {
-                lockShakeIdx = i; lockShakeUntil = time + 0.45;
-                ShowToast("尚未開放 — 敬請期待");
+                return;
             }
+            lockShakeIdx = i; lockShakeUntil = time + 0.45;
+            ShowToast("尚未開放 — 敬請期待");
+            audio.PlayUi(3);
         }
     }
-    DrawTextL("ESC 返回", 44, VH - 58, 26, FadeC(WHITE, 0.85f));
+    (void)selected;
+    // ASTRA dialogue panel (preview bottom)
+    Rectangle box{245, 800, 1430, 182};
+    DrawGlassPanel(box, 0.9f);
+    if (artAstraFaceOk) {
+        DrawTexturePro(artAstraFace,
+                       {0, 0, (float)artAstraFace.width, (float)artAstraFace.height},
+                       {box.x + 22, box.y + 18, 340, 146}, {0,0}, 0, WHITE);
+        DrawRectangleLinesEx({box.x + 22, box.y + 18, 340, 146}, 1.8f,
+                             FadeC(COL_GOLD, 0.8f));
+    }
+    DrawTextL("ASTRA", box.x + 400, box.y + 22, 36, COL_PALE, true);
+    DrawTextL("阿絲特莉亞 · 星際情緒觀測員", box.x + 545, box.y + 32, 25,
+              FadeC(COL_CYAN, 0.92f));
+    DrawTextL("「如果心裡的聲音太吵了，就先靠在我這裡休息一下吧。",
+              box.x + 400, box.y + 76, 31, COL_PALE);
+    DrawTextL("我們一起，慢慢找回屬於自己的光。」",
+              box.x + 400, box.y + 118, 31, COL_PALE);
+    DrawTextL("—— 第一章「治癒你的心」序幕 · 在星光未眠之夜",
+              box.x + 400, box.y + 152, 23, FadeC(WHITE, 0.7f));
+    // bottom-left back, bottom-right pill buttons
+    bool backH = MouseInRect(mouse, {36, VH - 70, 220, 48});
+    DrawIcon(Icon::Back, 62, VH - 46, 18, backH ? COL_CYAN : COL_GOLD);
+    DrawTextL("返回", 96, VH - 64, 30, backH ? COL_CYAN : COL_PALE);
+    DrawTextL("Esc", 176, VH - 62, 24, FadeC(WHITE, 0.65f));
+    if (backH && click) { Go(Screen::Lobby); return; }
+    Rectangle review{1246, 1000, 300, 66}, start{1572, 1000, 330, 66};
+    bool revH = DrawGoldButtonFace(review, mouse, false);
+    DrawIcon(Icon::Book, review.x + 62, review.y + 33, 20, COL_GOLD);
+    DrawTextC("劇情回顧", review.x + 168, review.y + 8, 32, COL_PALE);
+    DrawTextSpacedC("REVIEW", review.x + 168, review.y + 44, 15,
+                    FadeC(COL_GOLD, 0.85f), 4);
+    if (revH && click) { Go(Screen::StoryList); return; }
+    bool startH = DrawGoldButtonFace(start, mouse, true);
+    DrawIcon(Icon::Play, start.x + 58, start.y + 33, 20, COL_INK);
+    DrawTextC("開始章節", start.x + 180, start.y + 8, 34, COL_INK);
+    DrawTextSpacedC("START CHAPTER", start.x + 180, start.y + 46, 15,
+                    FadeC(COL_INK, 0.8f), 3);
+    if (startH && click) {
+        songMode = 0; songSel = 0; BuildSongList(); audio.PlayUi(1);
+        Go(Screen::SongSelect); return;
+    }
     if (IsKeyPressed(KEY_ESCAPE)) Go(Screen::Lobby);
 }
+
 
 // ---------------- Song select ----------------
 static const char* kDiffName[3] = {"EASY", "NORMAL", "HARD"};
@@ -505,7 +704,7 @@ static const char* kDiffFile[3] = {"easy", "normal", "hard"};
 void Game::ScrSongSelect(float dt) {
     (void)dt;
     if (songList.empty()) BuildSongList();
-    DrawBg(bgSong, texOk[3], songMode == 2 ? 0.45f : 0.12f);
+    DrawBg4(3, bgSong, texOk[3], songMode == 2 ? 0.35f : 0.18f);
     const SongInfo* sel = songList.empty() ? nullptr : songList[songSel];
     bool extra = songMode == 2;
     DrawTextL(extra ? "EXTRA" : (songMode == 1 ? "FREE PLAY" : "CHAPTER 1"), 64, 46, 44, COL_PALE, true);
@@ -521,8 +720,11 @@ void Game::ScrSongSelect(float dt) {
         Rectangle r{listX, listY + i * (rowH + (extra ? 10 : 14)), listW, rowH};
         bool isSel = i == songSel;
         bool hover = MouseInRect(mouse, r);
-        DrawBlade(r, FadeC(isSel ? Color{120,180,220,255} : COL_INK, isSel ? 0.42f : 0.72f),
-                  FadeC(isSel ? COL_CYAN : COL_GOLD, isSel ? 1.0f : 0.45f), 30);
+        DrawRectangleRec(r, FadeC(isSel ? Color{70,52,120,255} : Color{12,14,42,255},
+                                  isSel ? 0.94f : 0.86f));
+        DrawRectangleLinesEx(r, isSel ? 3.0f : 1.6f,
+                             isSel ? COL_GOLD : FadeC(WHITE, 0.32f));
+        if (isSel) DrawRectangleRec({r.x, r.y, 6, r.height}, COL_GOLD);
         DrawIcon(Icon::Note, r.x + 58, r.y + rowH/2, 24, isSel ? COL_PALE : COL_GOLD);
         DrawTextL(s->title, r.x + 104, r.y + (extra ? 6 : rowH/2 - 20), extra ? 28 : 33, COL_PALE);
         char buf[96];
@@ -561,7 +763,7 @@ void Game::ScrSongSelect(float dt) {
                 DrawCircleV({x, y}, 1.6f, FadeC(WHITE, 0.4f));
             }
             DrawRectangleGradientV((int)cover.x, (int)(cover.y + cover.height - 190),
-                                   (int)cover.width, 190, FadeC(BLACK, 0), FadeC(BLACK, 0.78f));
+                                   (int)cover.width, 190, FadeC(BLACK, 0), FadeC(BLACK, 0.34f));
             DrawTextL(sel->id, cover.x + 42, cover.y + cover.height - 150, 26, COL_GOLD);
             DrawTextL(sel->title, cover.x + 40, cover.y + cover.height - 112, 46, COL_PALE, true);
             DrawTextL("封面圖製作中", cover.x + 42, cover.y + cover.height - 48, 24, FadeC(COL_CYAN, 0.85f));
@@ -582,9 +784,15 @@ void Game::ScrSongSelect(float dt) {
     for (int i = 0; i < 3; i++) {
         Rectangle r{px + i * (pw/3 + 6), py, pw/3 - 8, 58};
         bool isSel = i == difficulty;
-        DrawBlade(r, FadeC(isSel ? Color{120,180,220,255} : COL_INK, isSel ? 0.45f : 0.75f),
-                  FadeC(isSel ? COL_CYAN : COL_GOLD, isSel ? 1.0f : 0.5f), 18);
-        DrawTextC(kDiffName[i], r.x + r.width/2, r.y + 14, 29, COL_PALE);
+        if (isSel) {
+            DrawRectangleRec(r, Color{232, 201, 138, 255});
+            DrawRectangleLinesEx(r, 2.0f, Color{255, 236, 190, 255});
+        } else {
+            DrawRectangleRec(r, FadeC(Color{12,14,42,255}, 0.9f));
+            DrawRectangleLinesEx(r, 1.6f, FadeC(COL_GOLD, 0.55f));
+        }
+        DrawTextC(kDiffName[i], r.x + r.width/2, r.y + 14, 29,
+                  isSel ? COL_INK : COL_PALE);
         if (MouseInRect(mouse, r) && click) difficulty = i;
     }
     float sy = py + (extra ? 74 : 86);
@@ -607,10 +815,9 @@ void Game::ScrSongSelect(float dt) {
     float startW = extra ? 330 : pw;
     Rectangle sr{startX, startY, startW, 74};
     bool sHover = MouseInRect(mouse, sr);
-    DrawBlade(sr, FadeC(Color{90,160,210,255}, sHover ? 0.62f : 0.45f),
-              sHover ? COL_CYAN : COL_GOLD, 24);
-    DrawIcon(Icon::Play, sr.x + 70, sr.y + 37, 22, COL_PALE);
-    DrawTextC("START", sr.x + startW/2 + 16, sr.y + 18, 38, COL_PALE, true);
+    DrawGoldButtonFace(sr, mouse, true);
+    DrawIcon(Icon::Play, sr.x + 70, sr.y + 37, 22, COL_INK);
+    DrawTextC("開始遊戲", sr.x + startW/2 + 16, sr.y + 18, 38, COL_INK, true);
     if (extra) {
         // compact speed control left of START
         DrawTextL("音符速度", px + 6, startY + 22, 26, COL_PALE);
@@ -636,7 +843,7 @@ void Game::ScrSongSelect(float dt) {
 // ---------------- Story dialogue ----------------
 void Game::ScrStory(float dt) {
     (void)dt;
-    DrawBg(bgSong, texOk[3], 0.35f);
+    DrawBg4(4, bgSong, texOk[3], 0.3f);
     if (!curSong) { Go(Screen::Play); return; }
     const std::vector<std::string>& lines = StoryLinesFor(curSong->id);
     int total = (int)lines.size();
@@ -647,12 +854,19 @@ void Game::ScrStory(float dt) {
         return;
     }
     Rectangle box{240, 760, 1440, 220};
-    DrawRectangleRec(box, FadeC(COL_INK, 0.82f));
-    DrawRectangleLinesEx(box, 2.0f, FadeC(COL_GOLD, 0.8f));
-    DrawTextL(curSong->title, box.x + 48, box.y + 30, 28, COL_GOLD, true);
-    DrawTextL(lines[storyLine].c_str(), box.x + 48, box.y + 92, 36, COL_PALE);
+    DrawGlassPanel(box, 0.92f);
+    if (artAstraFaceOk) {
+        DrawTexturePro(artAstraFace,
+                       {0, 0, (float)artAstraFace.width, (float)artAstraFace.height},
+                       {box.x + 24, box.y + 24, 340, 150}, {0,0}, 0, WHITE);
+        DrawRectangleLinesEx({box.x + 24, box.y + 24, 340, 150}, 1.8f,
+                             FadeC(COL_GOLD, 0.8f));
+    }
+    DrawTextL("ASTRA", box.x + 404, box.y + 28, 34, COL_PALE, true);
+    DrawTextL(curSong->title, box.x + 540, box.y + 36, 27, COL_GOLD, true);
+    DrawTextL(lines[storyLine].c_str(), box.x + 404, box.y + 92, 36, COL_PALE);
     char buf[32]; snprintf(buf, sizeof buf, "%d / %d", storyLine + 1, total);
-    DrawTextL(buf, box.x + 48, box.y + box.height - 50, 24, FadeC(COL_CYAN, 0.85f));
+    DrawTextL(buf, box.x + 404, box.y + box.height - 50, 24, FadeC(COL_CYAN, 0.85f));
     float blink = 0.5f + 0.5f * sinf((float)time * 3);
     DrawTextL("點擊繼續", box.x + box.width - 170, box.y + box.height - 52, 25, FadeC(COL_CYAN, blink));
     Rectangle skip{1680, 60, 170, 54};
@@ -732,55 +946,131 @@ void Game::StartModPlayAgain() {
 }
 void Game::ScrResult(float dt) {
     (void)dt;
-    DrawBg(bgTitle, texOk[0], 0.42f);
-    DrawTextC(playTitle.c_str(), VW/2, 120, 52, COL_PALE, true);
-    DrawTextC(playIsMod ? "MOD" : kDiffName[difficulty], VW/2, 192, 30, COL_CYAN);
-    std::string grade = score.Grade();
-    DrawTextC(grade.c_str(), VW/2, 250, 170, COL_GOLD, true);
-    if (score.AllPerfect()) DrawTextC("ALL PERFECT", VW/2, 440, 40, COL_CYAN, true);
-    else if (score.FullCombo()) DrawTextC("FULL COMBO", VW/2, 440, 40, COL_CYAN, true);
-    char buf[160];
-    snprintf(buf, sizeof buf, "%ld", score.score);
-    DrawTextC(buf, VW/2, 505, 72, COL_PALE, true);
-    if (newBest) DrawTextC("NEW BEST!", VW/2, 592, 30, COL_GOLD);
-    snprintf(buf, sizeof buf, "準確率 %.2f%%    MAX COMBO %d", score.Accuracy(), score.maxCombo);
-    DrawTextC(buf, VW/2, 640, 34, COL_PALE);
-    const char* names[5] = {"PERFECT", "GREAT", "GOOD", "BAD", "MISS"};
-    Color cols[5] = {COL_GOLD, COL_CYAN, Color{150,230,170,255}, Color{240,190,120,255}, Color{240,130,140,255}};
-    for (int i = 0; i < 5; i++) {
-        float x = VW/2 - 560 + i * 280;
-        DrawTextC(names[i], x, 715, 27, cols[i]);
-        snprintf(buf, sizeof buf, "%d", score.counts[i + 1]);
-        DrawTextC(buf, x, 752, 40, COL_PALE, true);
+    // Preview 10 measured layout: ASTRA left, golden ring center with
+    // PERFECT / combo, RESULT glass panel right (x1560 w330) with grade,
+    // score rows and 重新挑戰 / 繼續 buttons.
+    DrawBg4(9, bgTitle, texOk[0], 0.06f);
+    // song title top-left
+    DrawIcon(Icon::Note, 78, 66, 24, COL_GOLD);
+    DrawTextL(playTitle.c_str(), 122, 34, 42, COL_PALE, true);
+    DrawTextL(playIsMod ? "MOD · 自製歌曲" : kDiffName[difficulty],
+              122, 88, 27, FadeC(COL_CYAN, 0.95f));
+    // center ring (decorative echo of gameplay) + judge summary
+    const float cx = 800, cy = 470, R = 305;
+    DrawThinRing(cx, cy, R, FadeC(COL_GOLD, 0.85f), 3.0f);
+    DrawThinRing(cx, cy, R - 34, FadeC(COL_GOLD, 0.4f), 1.5f);
+    DrawThinRing(cx, cy, R + 34, FadeC(COL_CYAN, 0.3f), 1.3f);
+    DrawThinRing(cx, cy, 120, FadeC(COL_GOLD, 0.45f), 1.4f);
+    DrawIcon(Icon::Star, cx, cy, 44, COL_GOLD);
+    for (int i = 0; i < 8; i++) {
+        float a = -1.5708f + i * 0.785398f;
+        Vector2 gate{cx + cosf(a) * R, cy + sinf(a) * R};
+        DrawLineEx({cx + cosf(a) * 70, cy + sinf(a) * 70}, gate, 1.2f,
+                   FadeC(WHITE, 0.18f));
+        DrawIcon(Icon::Star, gate.x, gate.y, 26, FadeC(COL_PALE, 0.95f));
+        DrawThinRing(gate.x, gate.y, 40, FadeC(COL_GOLD, 0.55f), 1.6f);
     }
-    snprintf(buf, sizeof buf, "獲得星塵 +%ld", reward);
-    DrawIcon(Icon::Coin, VW/2 - TextW(buf, 30)/2 - 34, 838, 18, COL_GOLD);
-    DrawTextC(buf, VW/2, 822, 30, COL_GOLD);
+    std::string grade = score.Grade();
+    const char* judgeWord = score.AllPerfect() ? "ALL PERFECT"
+                          : score.FullCombo() ? "FULL COMBO" : "RESULT";
+    DrawTextSpacedC(judgeWord, cx, 842, 54, COL_PALE, 6, true);
+    char buf[192];
+    snprintf(buf, sizeof buf, "%d", score.maxCombo);
+    DrawTextC(buf, cx, 906, 62, COL_PALE, true);
+    DrawTextSpacedC("MAX COMBO", cx, 978, 20, FadeC(COL_GOLD, 0.9f), 6);
+    // right RESULT panel
+    Rectangle panel{1462, 128, 430, 872};
+    DrawGlassPanel(panel, 1.0f);
+    DrawTextSpacedC("RESULT", panel.x + panel.width/2, panel.y + 26, 26,
+                    FadeC(WHITE, 0.9f), 8);
+    DrawTextC("成績結算", panel.x + panel.width/2, panel.y + 60, 24,
+              FadeC(COL_CYAN, 0.9f));
+    DrawIcon(Icon::Star, panel.x + panel.width/2, panel.y + 118, 18, COL_GOLD);
+    DrawTextC(grade.c_str(), panel.x + panel.width/2, panel.y + 132, 108,
+              COL_GOLD, true);
+    if (score.AllPerfect() || score.FullCombo())
+        DrawTextSpacedC(score.AllPerfect() ? "ALL PERFECT" : "FULL COMBO",
+                        panel.x + panel.width/2, panel.y + 252, 22, COL_CYAN, 5);
+    if (newBest)
+        DrawTextC("NEW BEST!", panel.x + panel.width/2, panel.y + 282, 26, COL_GOLD);
+    float ry = panel.y + 322;
+    auto row = [&](const char* label, const std::string& value, Color vc) {
+        DrawTextL(label, panel.x + 34, ry, 25, FadeC(WHITE, 0.88f));
+        DrawTextL(value.c_str(), panel.x + panel.width - 34 - TextW(value.c_str(), 34, true),
+                  ry - 6, 34, vc, true);
+        ry += 50;
+        DrawLineEx({panel.x + 34, ry - 12}, {panel.x + panel.width - 34, ry - 14},
+                   1.0f, FadeC(WHITE, 0.16f));
+    };
+    row("SCORE", FormatNum(score.score), COL_PALE);
+    row("MAX COMBO", std::to_string(score.maxCombo), COL_PALE);
+    const char* names[5] = {"PERFECT", "GREAT", "GOOD", "BAD", "MISS"};
+    Color cols[5] = {Color{255,150,200,255}, COL_CYAN, Color{255,220,120,255},
+                     Color{240,190,120,255}, Color{200,205,225,255}};
+    for (int i = 0; i < 5; i++) {
+        DrawIcon(Icon::Diamond, panel.x + 48, ry + 12, 13, cols[i]);
+        DrawTextL(names[i], panel.x + 76, ry, 25, FadeC(WHITE, 0.92f));
+        std::string v = std::to_string(score.counts[i + 1]);
+        DrawTextL(v.c_str(), panel.x + panel.width - 34 - TextW(v.c_str(), 32, true),
+                  ry - 4, 32, cols[i], true);
+        ry += 44;
+    }
+    ry += 4;
+    DrawTextL("ACCURACY", panel.x + 34, ry, 25, FadeC(WHITE, 0.88f));
+    snprintf(buf, sizeof buf, "%.2f%%", score.Accuracy());
+    DrawTextL(buf, panel.x + panel.width - 34 - TextW(buf, 34, true), ry - 6, 34,
+              COL_PALE, true);
+    ry += 48;
+    DrawLineEx({panel.x + 34, ry}, {panel.x + panel.width - 34, ry}, 5,
+               FadeC(WHITE, 0.22f));
+    DrawLineEx({panel.x + 34, ry},
+               {panel.x + 34 + (panel.width - 68) * (float)(score.Accuracy() / 100.0)},
+               5, COL_GOLD);
+    ry += 24;
+    snprintf(buf, sizeof buf, "獲得金幣 +%ld", reward);
+    DrawIcon(Icon::Coin, panel.x + 52, ry + 16, 17, COL_GOLD);
+    DrawTextL(buf, panel.x + 84, ry, 29, COL_GOLD);
+    // buttons: 重新挑戰 (dark) / 繼續 (gold), preview bottom of panel
+    Rectangle retry{panel.x + 24, panel.y + panel.height - 92, 168, 64};
+    Rectangle cont{panel.x + 204, panel.y + panel.height - 92, 168, 64};
+    bool retryH = DrawGoldButtonFace(retry, mouse, false);
+    DrawTextC("重新挑戰", retry.x + 84, retry.y + 16, 29, COL_PALE);
+    bool contH = DrawGoldButtonFace(cont, mouse, true);
+    DrawTextC("繼續", cont.x + 72, cont.y + 16, 30, COL_INK);
+    DrawIcon(Icon::Back, cont.x + 122, cont.y + 32, 15, COL_INK);
+    if (retryH && click) {
+        audio.PlayUi(9);
+        if (playIsMod) StartModPlayAgain();
+        else if (curSong) StartPlay(curSong, false);
+    }
+    if (contH && click) {
+        audio.PlayUi(9);
+        Go(playIsMod ? Screen::ModSongs : Screen::SongSelect);
+    }
+    // secondary exits bottom-left (next song / chapter / lobby)
     struct Btn { const char* label; int action; };
-    static const Btn btns[4] = {{"重新遊玩",0},{"下一首",1},{"返回選歌",2},{"返回章節",3}};
-    static const Btn modBtns[4] = {{"重新遊玩",0},{"返回模組選歌",2},{"模組列表",4},{"返回大廳",5}};
-    for (int i = 0; i < 4; i++) {
-        Rectangle r{VW/2 - 660 + i * 340, 905, 310, 70};
-        bool hover = MouseInRect(mouse, r);
-        DrawBlade(r, FadeC(hover ? Color{90,160,210,255} : COL_INK, hover ? 0.55f : 0.78f),
-                  hover ? COL_CYAN : FadeC(COL_GOLD, 0.7f), 20);
-        DrawTextC((playIsMod ? modBtns[i] : btns[i]).label, r.x + 155, r.y + 19, 32, COL_PALE);
+    static const Btn btns[3] = {{"下一首",1},{"返回章節",3},{"返回大廳",5}};
+    static const Btn modBtns[3] = {{"模組列表",4},{"返回大廳",5},{"商店",6}};
+    for (int i = 0; i < 3; i++) {
+        Rectangle r{70.0f + i * 252, 986, 232, 62};
+        bool hover = DrawGoldButtonFace(r, mouse, false);
+        DrawTextC((playIsMod ? modBtns[i] : btns[i]).label, r.x + 116, r.y + 15, 29,
+                  COL_PALE);
         if (hover && click) {
             int act = (playIsMod ? modBtns[i] : btns[i]).action;
             audio.PlayUi(9);
-            if (act == 0 && playIsMod) StartModPlayAgain();
-            else if (act == 0 && curSong) StartPlay(curSong, false);
-            else if (act == 1) {
+            if (act == 1) {
                 if (songSel + 1 < (int)songList.size()) { songSel++; StartPlay(songList[songSel], false); }
                 else Go(Screen::SongSelect);
             }
-            else if (act == 2) Go(playIsMod ? Screen::ModSongs : Screen::SongSelect);
             else if (act == 4) Go(Screen::Mods);
             else if (act == 5) Go(Screen::Lobby);
+            else if (act == 6) Go(Screen::Shop);
             else Go(Screen::Chapter);
         }
     }
 }
+
 
 // ---------------- Start play ----------------
 void Game::StartPlay(const SongInfo* s, bool withStory) {
@@ -819,7 +1109,7 @@ static const ShopItem kShop[6] = {
     {"fx_burst", "擊中特效 · 星爆", "PERFECT 星光爆發", 400, Icon::Calendar},
 };
 static void PanelHeader(Game& g, const char* title, Icon icon) {
-    g.DrawBg(g.bgLobby, g.texOk[1], 0.5f);
+    g.DrawBg4(0, g.bgLobby, g.texOk[1], 0.55f);
     DrawIcon(icon, VW/2 - TextW(title, 54, true)/2 - 56, 118, 34, COL_GOLD);
     DrawTextC(title, VW/2 + 20, 92, 54, COL_PALE, true);
     DrawLineEx({VW/2 - 420, 175}, {VW/2 + 420, 175}, 1.8f, FadeC(COL_GOLD, 0.8f));
@@ -959,7 +1249,7 @@ void Game::ScrReport(float dt) {
         std::error_code ec; fs::create_directories(SaveDirPath(), ec);
         char diag[512];
         snprintf(diag, sizeof diag,
-                 "AH YOO~ : ECHOES OF EARTH v0.3.0\nOS: %s\nResolution index: %d FPS cap: %d Quality: %d\n"
+                 "AH YOO~ : ECHOES OF EARTH v0.3.1\nOS: %s\nResolution index: %d FPS cap: %d Quality: %d\n"
                  "Play count: %d Currency: %ld\nAudio device: %s\n",
 #ifdef _WIN32
                  "Windows",

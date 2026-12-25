@@ -115,3 +115,107 @@ void DrawIcon(Icon icon, float cx, float cy, float r, Color c) {
             L(cx-s*.65f,cy,cx+s*.65f,cy,c,1.6f); break;
     }
 }
+
+// ---------------- phase 4 shared pieces ----------------
+#include <cstdio>
+void DrawGlassPanel(Rectangle r, float alpha, bool corners) {
+    DrawRectangleGradientV((int)r.x, (int)r.y, (int)r.width, (int)r.height,
+                           FadeC(Color{16, 18, 46, 255}, alpha),
+                           FadeC(Color{8, 9, 30, 255}, alpha));
+    DrawRectangleLinesEx(r, 1.8f, FadeC(COL_GOLD, 0.75f));
+    DrawRectangleLinesEx({r.x + 5, r.y + 5, r.width - 10, r.height - 10}, 1.0f,
+                         FadeC(COL_GOLD, 0.28f));
+    if (!corners) return;
+    const float L = 26;
+    Vector2 cs[4] = {{r.x, r.y}, {r.x + r.width, r.y},
+                     {r.x + r.width, r.y + r.height}, {r.x, r.y + r.height}};
+    const float sx[4] = {1, -1, -1, 1}, sy[4] = {1, 1, -1, -1};
+    for (int i = 0; i < 4; i++) {
+        DrawLineEx(cs[i], {cs[i].x + sx[i] * L, cs[i].y}, 3.0f, COL_GOLD);
+        DrawLineEx(cs[i], {cs[i].x, cs[i].y + sy[i] * L}, 3.0f, COL_GOLD);
+        DrawIcon(Icon::Star, cs[i].x, cs[i].y, 7, COL_GOLD);
+    }
+}
+void DrawPill(Rectangle r, Color fill, Color edge, float edgeThick) {
+    float rad = r.height / 2;
+    DrawRectangleRec({r.x + rad, r.y, r.width - 2 * rad, r.height}, fill);
+    DrawCircleV({r.x + rad, r.y + rad}, rad, fill);
+    DrawCircleV({r.x + r.width - rad, r.y + rad}, rad, fill);
+    DrawRing({r.x + rad, r.y + rad}, rad - edgeThick, rad, 90, 270, 40, edge);
+    DrawRing({r.x + r.width - rad, r.y + rad}, rad - edgeThick, rad, -90, 90, 40, edge);
+    DrawLineEx({r.x + rad, r.y + edgeThick / 2}, {r.x + r.width - rad, r.y + edgeThick / 2},
+               edgeThick, edge);
+    DrawLineEx({r.x + rad, r.y + r.height - edgeThick / 2},
+               {r.x + r.width - rad, r.y + r.height - edgeThick / 2}, edgeThick, edge);
+}
+float TextSpacedW(const char* text, float size, float spacing, bool serif) {
+    // spacing applies between glyphs; approximate with per-char widths
+    float w = 0; int n = 0;
+    for (const char* p = text; *p;) {
+        int bytes = (*p & 0x80) ? ((*p & 0xE0) == 0xC0 ? 2 : (*p & 0xF0) == 0xE0 ? 3 : 4) : 1;
+        char buf[8] = {0};
+        for (int i = 0; i < bytes && p[i]; i++) buf[i] = p[i];
+        w += TextW(buf, size, serif); n++;
+        p += bytes;
+    }
+    return n > 1 ? w + spacing * (n - 1) : w;
+}
+void DrawTextSpacedL(const char* text, float x, float y, float size, Color c,
+                     float spacing, bool serif) {
+    float cx = x;
+    for (const char* p = text; *p;) {
+        int bytes = (*p & 0x80) ? ((*p & 0xE0) == 0xC0 ? 2 : (*p & 0xF0) == 0xE0 ? 3 : 4) : 1;
+        char buf[8] = {0};
+        for (int i = 0; i < bytes && p[i]; i++) buf[i] = p[i];
+        DrawTextL(buf, cx, y, size, c, serif);
+        cx += TextW(buf, size, serif) + spacing;
+        p += bytes;
+    }
+}
+void DrawTextSpacedC(const char* text, float cx, float y, float size, Color c,
+                     float spacing, bool serif) {
+    DrawTextSpacedL(text, cx - TextSpacedW(text, size, spacing, serif) / 2, y,
+                    size, c, spacing, serif);
+}
+std::string FormatNum(long v) {
+    bool neg = v < 0; unsigned long u = neg ? -(unsigned long)v : (unsigned long)v;
+    char raw[32]; snprintf(raw, sizeof raw, "%lu", u);
+    std::string s(raw), out;
+    for (size_t i = 0; i < s.size(); i++) {
+        if (i && (s.size() - i) % 3 == 0) out += ',';
+        out += s[i];
+    }
+    return neg ? "-" + out : out;
+}
+void DrawGoogleG(float cx, float cy, float r) {
+    // Google brand colors, drawn as four arc segments + blue bar.
+    const Color blue{66, 133, 244, 255}, red{234, 67, 53, 255},
+                yellow{251, 188, 5, 255}, green{52, 168, 83, 255};
+    float t = r * 0.42f;
+    // raylib angles: 0 = +x, increasing clockwise (y down)
+    DrawRing({cx, cy}, r - t, r, -55, 55, 48, blue);      // right
+    DrawRing({cx, cy}, r - t, r, 55, 145, 48, green);     // bottom
+    DrawRing({cx, cy}, r - t, r, 145, 215, 48, yellow);   // left
+    DrawRing({cx, cy}, r - t, r, 215, 305, 48, red);      // top
+    // horizontal bar of the G
+    DrawRectangleRec({cx - r * 0.05f, cy - t / 2, r * 1.02f, t}, blue);
+    DrawRectangleRec({cx + r * 0.55f, cy - t / 2, r * 0.42f, r * 0.62f}, blue);
+}
+bool DrawGoldButtonFace(Rectangle r, Vector2 mouse, bool primary) {
+    bool hover = MouseInRect(mouse, r);
+    if (primary) {
+        DrawRectangleGradientH((int)r.x, (int)r.y, (int)r.width, (int)r.height,
+                               hover ? Color{238, 205, 140, 255} : Color{205, 168, 102, 255},
+                               hover ? Color{250, 226, 170, 255} : Color{232, 201, 138, 255});
+        DrawRectangleLinesEx(r, 2.0f, Color{255, 236, 190, 255});
+    } else {
+        DrawRectangleRec(r, FadeC(Color{14, 16, 42, 255}, hover ? 0.95f : 0.88f));
+        DrawRectangleLinesEx(r, 1.8f, hover ? COL_CYAN : FadeC(COL_GOLD, 0.8f));
+    }
+    return hover;
+}
+void DrawGoldRule(float cx, float y, float halfW, float alpha) {
+    DrawLineEx({cx - halfW, y}, {cx - 26, y}, 1.6f, FadeC(COL_GOLD, alpha));
+    DrawLineEx({cx + 26, y}, {cx + halfW, y}, 1.6f, FadeC(COL_GOLD, alpha));
+    DrawIcon(Icon::Star, cx, y, 13, FadeC(COL_GOLD, alpha + 0.15f > 1 ? 1 : alpha + 0.15f));
+}

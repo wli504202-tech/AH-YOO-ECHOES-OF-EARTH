@@ -3,6 +3,14 @@
 PC 原生 EXE 劇情音樂遊戲。C++17 + raylib 5.5（原生 OpenGL），
 不用 HTML/CSS/JS、Electron、Tauri、WebView、Godot 或網頁包裝。
 
+## 內容（v0.3.1：音樂匯入 + UI 照圖重寫）
+- v0.3.1 音樂：32 首來源檔（MP4+Opus）轉碼 OGG Vorbis 匯入，BGM A01–A05
+  淡入淡出、歌曲真音訊時鐘；第 1 章 B01–B06（及全部非系統曲）onset 真分析
+  產 EASY/NORMAL/HARD 譜面，實測長度/BPM 見 data/analysis_report.json；
+  真頭像圓形裁切換上（啟動/大廳/帳號頁）
+- v0.3.1 UI：逐畫面照 previews/phase2/01–10 重寫（背景用預覽圖裁切處理、
+  假資料擦除後程式覆蓋真資料），10 張並排對照圖 qa/phase4/compare-01..10.jpg，
+  5 種解析度 letterbox 抽查通過；Google 登入入口大廳右上、帳號頁四色 G 按鈕
 ## 內容（v0.3.0：第1+2+3階段）
 - v0.3.0 解析度修復：虛擬畫布 1920×1080 letterbox 等比縮放貼合任何視窗/螢幕
   （1280×720/1920×1080/2560×1080 超寬/1024×768/800×600 全部完整不裁切），
@@ -55,11 +63,12 @@ PC 原生 EXE 劇情音樂遊戲。C++17 + raylib 5.5（原生 OpenGL），
 - 圖示全為細線邊框符號，無表情符號；UI 文字由程式即時繪製（繁中子集字型）
 
 ## 資產管線
-- 音樂：`assets/music/<ID>.mp3`（A01–E09，共 32 首；E09 檔案實際在來源 D 資料夾）
-  ⚠ 2026-12-25 兩次下載都已被系統執行風險檢查擋下（使用者已表示願意同意
-  下載請求，但檢查未放行），32 首尚未匯入（assets/music 空的）、BGM 無聲
-  （程式有備援時鐘）、譜面仍為標示 BPM 草案；放行或使用者直接上傳音樂後
-  跑 `python3 tools/import_music.py <音樂資料夾>` 一鍵匯入+真分析+產譜
+- 音樂：`assets/music/<ID>.ogg`（A01–E09，共 32 首；E09 檔案實際在來源 D 資料夾）
+  來源檔副檔名雖為 .mp3，實際為 MP4 容器 + Opus 編碼（48kHz，raylib 無法直接播），
+  2026-12-25 使用者知情允許後下載，ffmpeg 轉碼 OGG Vorbis q6（只換編碼不改內容），
+  原檔保留 `assets/music_original/`（不進安裝程式）。C01 原檔尾端有重複封包段
+  （pts 174.91→67.99），轉碼時裁至容器長度 174.93s。32 首已真分析
+  （onset/BPM/長度見 data/analysis_report.json），BGM A01–A05 接上淡入淡出
 - 譜面：`assets/beatmaps/<ID>_<easy|normal|hard>.txt`（草案，須人工實測調整）
 - 封面：`assets/covers/<ID>.png`（歌名烘焙在圖內左下；生成須經使用者確認額度）
 - 背景：`assets/images/`（由已確認預覽圖處理，假資料已覆蓋，UI 由程式繪製）

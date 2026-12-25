@@ -49,17 +49,24 @@ for i in range(90):
 star_ring(d, 256, 256, 150)
 img.save(MOD / "icon.png")
 
-# picture.png 1280x720, title baked into lower-left (part of the image)
-img = Image.new("RGB", (1280, 720), (16, 12, 48))
-d = ImageDraw.Draw(img)
-for i in range(220):
-    x, y = (i * 211) % 1280, (i * 131) % 720
-    d.ellipse([x, y, x + 3, y + 3], fill=(190, 210, 255))
-star_ring(d, 880, 300, 190)
-d.rectangle([0, 520, 1280, 720], fill=(8, 8, 28))
-d.line([0, 520, 1280, 520], fill=(232, 201, 138), width=3)
-d.text((48, 548), "測試123", font=font(76), fill=(238, 242, 255))
-d.text((50, 640), "EXAMPLE MOD · ah yoo~", font=font(34), fill=(150, 225, 255))
+# picture.png: ASTRA art from the user-approved preview 04, song title
+# baked into lower-left (part of the image, per mod spec). Falls back to
+# programmatic star-ring art if the preview is not present.
+preview = ROOT / "previews" / "phase2" / "04-mod-song-select.webp"
+if preview.exists():
+    img = Image.open(preview).convert("RGB").resize((1920, 1080), Image.LANCZOS)
+    img = img.crop((0, 0, 1015, 1080))  # left picture incl. baked 測試123
+else:
+    img = Image.new("RGB", (1280, 720), (16, 12, 48))
+    d = ImageDraw.Draw(img)
+    for i in range(220):
+        x, y = (i * 211) % 1280, (i * 131) % 720
+        d.ellipse([x, y, x + 3, y + 3], fill=(190, 210, 255))
+    star_ring(d, 880, 300, 190)
+    d.rectangle([0, 520, 1280, 720], fill=(8, 8, 28))
+    d.line([0, 520, 1280, 520], fill=(232, 201, 138), width=3)
+    d.text((48, 548), "測試123", font=font(76), fill=(238, 242, 255))
+    d.text((50, 640), "EXAMPLE MOD · ah yoo~", font=font(34), fill=(150, 225, 255))
 img.save(SONG_DIR / "picture.png")
 
 # audio: 32s synthesized arpeggio at 120 BPM (original example content)

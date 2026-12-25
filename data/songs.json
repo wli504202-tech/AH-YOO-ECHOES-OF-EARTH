@@ -16,9 +16,12 @@
       "bpm_stated": 72,
       "duration_stated_sec": 160,
       "repo_path": "音樂遊戲-音樂/A/",
-      "audio_imported": false,
+      "audio_imported": true,
       "beatmap_status": "not_started",
-      "difficulties": []
+      "difficulties": [],
+      "duration_measured_sec": 159.89,
+      "bpm_measured": 71.7,
+      "onset_count": 462
     },
     {
       "id": "A02",
@@ -27,9 +30,12 @@
       "bpm_stated": 88,
       "duration_stated_sec": 140,
       "repo_path": "音樂遊戲-音樂/A/",
-      "audio_imported": false,
+      "audio_imported": true,
       "beatmap_status": "not_started",
-      "difficulties": []
+      "difficulties": [],
+      "duration_measured_sec": 139.97,
+      "bpm_measured": 89.1,
+      "onset_count": 634
     },
     {
       "id": "A03",
@@ -38,9 +44,12 @@
       "bpm_stated": 60,
       "duration_stated_sec": 110,
       "repo_path": "音樂遊戲-音樂/A/",
-      "audio_imported": false,
+      "audio_imported": true,
       "beatmap_status": "not_started",
-      "difficulties": []
+      "difficulties": [],
+      "duration_measured_sec": 109.97,
+      "bpm_measured": 60.0,
+      "onset_count": 172
     },
     {
       "id": "A04",
@@ -49,9 +58,12 @@
       "bpm_stated": 92,
       "duration_stated_sec": 130,
       "repo_path": "音樂遊戲-音樂/A/",
-      "audio_imported": false,
+      "audio_imported": true,
       "beatmap_status": "not_started",
-      "difficulties": []
+      "difficulties": [],
+      "duration_measured_sec": 129.97,
+      "bpm_measured": 92.3,
+      "onset_count": 341
     },
     {
       "id": "A05",
@@ -60,9 +72,12 @@
       "bpm_stated": 70,
       "duration_stated_sec": 90,
       "repo_path": "音樂遊戲-音樂/A/",
-      "audio_imported": false,
+      "audio_imported": true,
       "beatmap_status": "not_started",
-      "difficulties": []
+      "difficulties": [],
+      "duration_measured_sec": 89.97,
+      "bpm_measured": 69.8,
+      "onset_count": 224
     },
     {
       "id": "B01",
@@ -71,13 +86,21 @@
       "bpm_stated": 68,
       "duration_stated_sec": 170,
       "repo_path": "音樂遊戲-音樂/B/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 169.97,
+      "bpm_measured": 66.2,
+      "onset_count": 192,
+      "chart_notes": {
+        "easy": 101,
+        "normal": 163,
+        "hard": 176
+      }
     },
     {
       "id": "B02",
@@ -86,13 +109,21 @@
       "bpm_stated": 80,
       "duration_stated_sec": 180,
       "repo_path": "音樂遊戲-音樂/B/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 179.69,
+      "bpm_measured": 112.3,
+      "onset_count": 488,
+      "chart_notes": {
+        "easy": 107,
+        "normal": 185,
+        "hard": 293
+      }
     },
     {
       "id": "B03",
@@ -101,13 +132,21 @@
       "bpm_stated": 76,
       "duration_stated_sec": 165,
       "repo_path": "音樂遊戲-音樂/B/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 164.77,
+      "bpm_measured": 75.9,
+      "onset_count": 450,
+      "chart_notes": {
+        "easy": 98,
+        "normal": 170,
+        "hard": 269
+      }
     },
     {
       "id": "B04",
@@ -116,13 +155,21 @@
       "bpm_stated": 108,
       "duration_stated_sec": 150,
       "repo_path": "音樂遊戲-音樂/B/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 75.93,
+      "bpm_measured": 107.6,
+      "onset_count": 202,
+      "chart_notes": {
+        "easy": 45,
+        "normal": 78,
+        "hard": 124
+      }
     },
     {
       "id": "B05",
@@ -131,13 +178,21 @@
       "bpm_stated": 65,
       "duration_stated_sec": 140,
       "repo_path": "音樂遊戲-音樂/B/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 139.97,
+      "bpm_measured": 63.8,
+      "onset_count": 187,
+      "chart_notes": {
+        "easy": 83,
+        "normal": 144,
+        "hard": 174
+      }
     },
     {
       "id": "B06",
@@ -146,13 +201,21 @@
       "bpm_stated": 84,
       "duration_stated_sec": 190,
       "repo_path": "音樂遊戲-音樂/B/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 189.61,
+      "bpm_measured": 83.3,
+      "onset_count": 704,
+      "chart_notes": {
+        "easy": 113,
+        "normal": 195,
+        "hard": 309
+      }
     },
     {
       "id": "C01",
@@ -161,13 +224,21 @@
       "bpm_stated": 78,
       "duration_stated_sec": 175,
       "repo_path": "音樂遊戲-音樂/C/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 174.92,
+      "bpm_measured": 80.1,
+      "onset_count": 407,
+      "chart_notes": {
+        "easy": 104,
+        "normal": 180,
+        "hard": 285
+      }
     },
     {
       "id": "C02",
@@ -176,13 +247,21 @@
       "bpm_stated": 102,
       "duration_stated_sec": 170,
       "repo_path": "音樂遊戲-音樂/C/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 169.57,
+      "bpm_measured": 101.3,
+      "onset_count": 526,
+      "chart_notes": {
+        "easy": 101,
+        "normal": 175,
+        "hard": 276
+      }
     },
     {
       "id": "C03",
@@ -191,13 +270,21 @@
       "bpm_stated": 118,
       "duration_stated_sec": 185,
       "repo_path": "音樂遊戲-音樂/C/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 184.65,
+      "bpm_measured": 118.9,
+      "onset_count": 700,
+      "chart_notes": {
+        "easy": 110,
+        "normal": 190,
+        "hard": 301
+      }
     },
     {
       "id": "C04",
@@ -206,13 +293,21 @@
       "bpm_stated": 85,
       "duration_stated_sec": 135,
       "repo_path": "音樂遊戲-音樂/C/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 135.01,
+      "bpm_measured": 84.7,
+      "onset_count": 346,
+      "chart_notes": {
+        "easy": 81,
+        "normal": 139,
+        "hard": 220
+      }
     },
     {
       "id": "C05",
@@ -221,13 +316,21 @@
       "bpm_stated": 128,
       "duration_stated_sec": 155,
       "repo_path": "音樂遊戲-音樂/C/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 154.81,
+      "bpm_measured": 129.1,
+      "onset_count": 557,
+      "chart_notes": {
+        "easy": 92,
+        "normal": 159,
+        "hard": 252
+      }
     },
     {
       "id": "C06",
@@ -236,13 +339,21 @@
       "bpm_stated": 96,
       "duration_stated_sec": 195,
       "repo_path": "音樂遊戲-音樂/C/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 194.41,
+      "bpm_measured": 95.8,
+      "onset_count": 644,
+      "chart_notes": {
+        "easy": 116,
+        "normal": 200,
+        "hard": 317
+      }
     },
     {
       "id": "D01",
@@ -251,13 +362,21 @@
       "bpm_stated": 70,
       "duration_stated_sec": 180,
       "repo_path": "音樂遊戲-音樂/D/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 179.57,
+      "bpm_measured": 69.8,
+      "onset_count": 243,
+      "chart_notes": {
+        "easy": 107,
+        "normal": 185,
+        "hard": 221
+      }
     },
     {
       "id": "D02",
@@ -266,13 +385,21 @@
       "bpm_stated": 112,
       "duration_stated_sec": 170,
       "repo_path": "音樂遊戲-音樂/D/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 169.93,
+      "bpm_measured": 111.1,
+      "onset_count": 447,
+      "chart_notes": {
+        "easy": 101,
+        "normal": 175,
+        "hard": 277
+      }
     },
     {
       "id": "D03",
@@ -281,13 +408,21 @@
       "bpm_stated": 82,
       "duration_stated_sec": 190,
       "repo_path": "音樂遊戲-音樂/D/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 189.61,
+      "bpm_measured": 85.2,
+      "onset_count": 793,
+      "chart_notes": {
+        "easy": 113,
+        "normal": 195,
+        "hard": 309
+      }
     },
     {
       "id": "D04",
@@ -296,13 +431,21 @@
       "bpm_stated": 120,
       "duration_stated_sec": 160,
       "repo_path": "音樂遊戲-音樂/D/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 159.57,
+      "bpm_measured": 118.9,
+      "onset_count": 486,
+      "chart_notes": {
+        "easy": 95,
+        "normal": 164,
+        "hard": 260
+      }
     },
     {
       "id": "D05",
@@ -311,13 +454,21 @@
       "bpm_stated": 64,
       "duration_stated_sec": 150,
       "repo_path": "音樂遊戲-音樂/D/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 149.97,
+      "bpm_measured": 63.0,
+      "onset_count": 229,
+      "chart_notes": {
+        "easy": 89,
+        "normal": 154,
+        "hard": 179
+      }
     },
     {
       "id": "D06",
@@ -326,13 +477,21 @@
       "bpm_stated": 88,
       "duration_stated_sec": 220,
       "repo_path": "音樂遊戲-音樂/D/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 219.57,
+      "bpm_measured": 86.1,
+      "onset_count": 667,
+      "chart_notes": {
+        "easy": 131,
+        "normal": 226,
+        "hard": 358
+      }
     },
     {
       "id": "E01",
@@ -341,13 +500,21 @@
       "bpm_stated": 70,
       "duration_stated_sec": 120,
       "repo_path": "音樂遊戲-音樂/E/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 119.97,
+      "bpm_measured": 69.8,
+      "onset_count": 230,
+      "chart_notes": {
+        "easy": 71,
+        "normal": 123,
+        "hard": 195
+      }
     },
     {
       "id": "E02",
@@ -356,13 +523,21 @@
       "bpm_stated": 110,
       "duration_stated_sec": 130,
       "repo_path": "音樂遊戲-音樂/E/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 129.45,
+      "bpm_measured": 107.7,
+      "onset_count": 430,
+      "chart_notes": {
+        "easy": 77,
+        "normal": 133,
+        "hard": 211
+      }
     },
     {
       "id": "E03",
@@ -371,13 +546,21 @@
       "bpm_stated": 174,
       "duration_stated_sec": 120,
       "repo_path": "音樂遊戲-音樂/E/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 120.01,
+      "bpm_measured": 175.2,
+      "onset_count": 559,
+      "chart_notes": {
+        "easy": 72,
+        "normal": 124,
+        "hard": 196
+      }
     },
     {
       "id": "E04",
@@ -386,13 +569,21 @@
       "bpm_stated": 90,
       "duration_stated_sec": 150,
       "repo_path": "音樂遊戲-音樂/E/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 149.97,
+      "bpm_measured": 95.7,
+      "onset_count": 569,
+      "chart_notes": {
+        "easy": 89,
+        "normal": 154,
+        "hard": 244
+      }
     },
     {
       "id": "E05",
@@ -401,13 +592,21 @@
       "bpm_stated": 72,
       "duration_stated_sec": 135,
       "repo_path": "音樂遊戲-音樂/E/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 134.77,
+      "bpm_measured": 69.8,
+      "onset_count": 357,
+      "chart_notes": {
+        "easy": 80,
+        "normal": 139,
+        "hard": 194
+      }
     },
     {
       "id": "E06",
@@ -416,13 +615,21 @@
       "bpm_stated": 66,
       "duration_stated_sec": 120,
       "repo_path": "音樂遊戲-音樂/E/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 119.97,
+      "bpm_measured": 135.9,
+      "onset_count": 111,
+      "chart_notes": {
+        "easy": 70,
+        "normal": 92,
+        "hard": 97
+      }
     },
     {
       "id": "E07",
@@ -431,13 +638,21 @@
       "bpm_stated": 74,
       "duration_stated_sec": 140,
       "repo_path": "音樂遊戲-音樂/E/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 140.01,
+      "bpm_measured": 71.1,
+      "onset_count": 404,
+      "chart_notes": {
+        "easy": 84,
+        "normal": 144,
+        "hard": 228
+      }
     },
     {
       "id": "E08",
@@ -446,13 +661,21 @@
       "bpm_stated": 160,
       "duration_stated_sec": 120,
       "repo_path": "音樂遊戲-音樂/E/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 119.57,
+      "bpm_measured": 198.7,
+      "onset_count": 415,
+      "chart_notes": {
+        "easy": 71,
+        "normal": 123,
+        "hard": 195
+      }
     },
     {
       "id": "E09",
@@ -461,13 +684,21 @@
       "bpm_stated": 82,
       "duration_stated_sec": 180,
       "repo_path": "音樂遊戲-音樂/D/",
-      "audio_imported": false,
-      "beatmap_status": "not_started",
+      "audio_imported": true,
+      "beatmap_status": "onset_analysis_draft",
       "difficulties": [
         "EASY",
         "NORMAL",
         "HARD"
-      ]
+      ],
+      "duration_measured_sec": 179.69,
+      "bpm_measured": 135.9,
+      "onset_count": 321,
+      "chart_notes": {
+        "easy": 107,
+        "normal": 185,
+        "hard": 286
+      }
     }
   ]
 }
